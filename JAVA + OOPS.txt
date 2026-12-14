@@ -1,0 +1,4252 @@
+Phase 1: Java fundamentals
+Basic syntax, variables and data types
+1) Print Hello World
+
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+2) Declare variables of all primitive data types.
+
+public class Primitive {
+        public static void main(String[] args)
+    {    
+    //INTEGER 
+        byte smallNumber = 100; // 8-bit integer (-128 to 127)
+        short mediumSmallNumber = 30000; // 16-bit integer (-32,768 to 32,767)
+        int wholeNumber = 100000; // 32-bit integer
+        long largeNumber = 10000000000L; // 64-bit integer (note the 'L' suffix)
+
+        //FLOAT OR DECIMAL NUMBER
+        float decimalNumber = 19.99f; // 32-bit floating-point (note the 'f' suffix)
+        double preciseDecimal = 99.9999; // 64-bit floating-point
+
+        //CHARACTER 
+        char singleCharacter = 'A'; //16-bit Unicode character in single quotes
+
+        //BOOLEAN
+        boolean isValid = true; // true or false
+
+        //PRINTING ALL VALUES
+        System.out.println("Byte: " + smallNumber);
+        System.out.println("Short: " + mediumSmallNumber);
+        System.out.println("Int: " + wholeNumber);
+        System.out.println("Long: " + largeNumber);
+        System.out.println("Float: " + decimalNumber);
+        System.out.println("Double: " + preciseDecimal);
+        System.out.println("Char: " + singleCharacter);
+        System.out.println("Boolean: " + isValid);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+3) Swap two numbers using a third variable.
+
+import java.util.Scanner;
+
+public class Swap1 {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+       
+        int temp;
+        int a;
+        int b;
+
+         System.out.println("Enter the value of a: ");
+         a = sc.nextInt();
+         System.out.println("Enter the value of b: ");
+         b = sc.nextInt();
+
+        temp = a;
+        a = b;
+        b = temp;
+
+        System.out.println("The value of a is: " + a);
+        System.out.println("The value of b is: " + b);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+4) Swap two numbers without a third variable
+
+import java.util.Scanner;
+
+public class Swap2 {
+    public static void main(String[] args) {
+        int a,b;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first number a:");
+        a = sc.nextInt();
+        System.out.println("Enter the second number b:");
+        b = sc.nextInt();
+
+        a = a+b;
+        b = a-b;
+        a = a-b;
+
+        System.out.println("The first number a is: " + a);
+        System.out.println("The second number b is: " + b);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+5) Calculate the area of a circle given its radius.
+
+import java.util.Scanner;
+public class Area {
+    public static void main(String[] args) {
+        {
+            double radius;
+            double area;
+            Scanner sc = new Scanner(System.in);
+
+            System.out.println("Enter the radius of the circle: ");
+            radius = sc.nextDouble();
+
+            area = (Math.PI) * (Math.pow(radius, 2));
+            System.out.println("The area of the circle is: " + area);
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Operators and type conversion
+6) Add, subtract, multiply and divide two numbers.
+
+import java.util.Scanner;
+public class Asmd {
+    public static void main(String[] args)
+    {
+      double a,b;
+      double sum,diff,mul,div;
+      Scanner sc = new Scanner(System.in);
+      
+      System.out.println("Enter the value of first number a:");
+      a = sc.nextDouble();
+
+      System.out.println("Enter the value of second number b:");
+      b = sc.nextDouble();
+
+      sum = a + b;
+      diff = a - b;
+      mul = a * b;
+      div = a/b;
+
+      System.out.println("The sum of two numbers is: " + sum);
+      System.out.println("The difference of two numbers is: " + diff);
+      System.out.println("The product of two numbers is: " + mul);
+      System.out.println("The result when a divided by b is: " + div);
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+7) Find the remainder of two integers.
+
+import java.util.Scanner;
+public class Remainder {
+    public static void main(String[] args)
+    {
+        int a,b,remainder;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of first number a: ");
+        a = sc.nextInt();
+        System.out.println("Enter the value of second number b: ");
+        b = sc.nextInt();
+        remainder = a%b;
+        System.out.println("The remainder of two integers when a is divided by b is: " + remainder);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+8) Convert Celsius to Fahrenheit
+
+import java.util.Scanner;
+public class Degree {
+    public static void main(String[] args)
+    {
+        double celsius,f;
+        // c stands for celsius temp and f stands for fahrenheight
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the temperature in celsius: ");
+        celsius = sc.nextDouble();
+
+        f = (celsius*1.8) + 32;
+        System.out.println("The Celsius temperature in Fahrenheit will be: " + f);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+9)  Convert double to int
+
+public class Convert{
+    public static void main(String[] args)
+    {
+        double d = 14.99;
+        int i = (int) d;
+        System.out.println("The value of i is: " + i);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+10) Predict the output of expressions involving ++ , -- and % .
+
+public class Ment {
+    public static void main(String[] args)
+    {
+        // a++ POST INCREMENT means first use then increment
+        // ++a PRE INCREMENT means first increment then use
+        // a-- POST DECREMENT means first use then decrement
+        // --a PRE DECREMENT means first decrement then use
+        // MODULO % MEANS REMAINDER AS OUTPUT
+        int a,b,c;
+        a = 10;
+        b = a--;
+    
+        System.out.println("The value of a is: " + a);
+        System.out.println("The value of b is: " + b);
+       
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Conditional statements ( if , else , switch )
+11)  Check whether a number is positive, negative or zero.
+
+import java.util.Scanner;
+public class Num1 {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int num;
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        if(num>0)
+        {
+            System.out.println("The number is positive");
+        }
+        else if(num<0)
+        {
+            System.out.println("The number is negative");
+        }
+        else if(num==0)
+        {
+            System.out.println("The number is 0");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+12) Check whether a number is even or odd
+
+import java.util.Scanner;
+public class Num2{
+    public static void main(String[] args)
+    {
+        int num;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+
+        if(num%2==0)
+        {
+            System.out.println("The number is even");
+        }
+        else
+        {
+            System.out.println("The number is odd");
+        }
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+13) Find the largest of two numbers
+
+import java.util.Scanner;
+public class Num3{
+    public static void main(String[] args) {
+        int a,b;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of first number: ");
+        a = sc.nextInt();
+        System.out.println("Enter the second number: ");
+        b = sc.nextInt();
+        if(a>b)
+        {
+            System.out.println("The largest number is: " +a);
+        }
+        else if(a<b)
+        {
+            System.out.println("The largest number is: " +b);
+        }
+        else if(a==b)
+        {
+            System.out.println("The numbers a and b are equal");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+14) Find the largest of three numbers.
+
+import java.util.Scanner;
+public class Num4{
+    public static void main(String[] args) {
+        int a,b,c;
+        int largest;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first number: ");
+        a = sc.nextInt();
+        System.out.println("Enter the second number: ");
+        b = sc.nextInt();
+        System.out.println("Enter the third number: ");
+        c = sc.nextInt();
+        largest = a;
+
+        if(a>b && a>c)
+        {
+            largest = a;
+        }
+        else if (b>a && b>c)
+        {
+            largest = b;
+        }
+        else if (c>a && c>b)
+        {
+            largest = c;
+        }
+    
+        System.out.println("The largest number is: " + largest);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+15) Check whether a year is a leap year.
+
+import java.util.Scanner;
+public class LeapYear{
+    public static void main(String[] args) {
+        int year;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the year: ");
+        year = sc.nextInt();
+        if(year%400 == 0)
+        {
+            System.out.println("Year is Leap Year");
+        }
+        else if(year%4==0 && year%100!=0)
+        {
+            System.out.println("Year is Leap Year");
+        }
+        else {
+            System.out.println("Year is not a Leap Year");
+        }
+
+      
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+16) Create a simple calculator using switch.
+
+import java.util.Scanner;
+public class Calculator{
+public static void main(String[] args)
+{
+Scanner sc = new Scanner(System.in);
+
+// Declare variables
+double num1, num2;
+double result;
+char operator;
+
+// Take input from user
+System.out.println("Enter first number: ");
+num1 = sc.nextDouble();
+
+System.out.println("Enter an operator (+, -, *, /): ");
+operator = sc.next().charAt(0);
+
+System.out.println("Enter second number: ");
+num2 = sc.nextDouble();
+
+// Perform calculation using switch
+switch(operator)
+{
+    case '+':
+        result = num1 + num2;
+        System.out.println("The sum of two numbers is: " + result);
+        break;
+    case '-':
+        result = num1 - num2;
+        System.out.println("The difference of two numbers is: " + result);
+        break;
+    case '*':
+        result = num1 * num2;
+        System.out.println("The product of two numbers is: " + result);
+        break;
+    case '/':
+        result = num1 / num2;
+        System.out.println("When first number divided by second number result is: " + result);
+        break;
+    default:
+        System.out.println("Invalid operator");        
+}
+}
+}
+-----------------------------------------------------------------------------------------------------------
+
+17) Check whether a character is a vowel or consonant.
+
+import java.util.Scanner;
+public class Vowel{
+    public static void main(String[] args)
+    {
+        char character;
+        char ch;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the character: ");
+        character = sc.next().charAt(0);
+        ch = Character.toLowerCase(character);
+        if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+        {
+            System.out.println("The character entered is a vowel");
+        }
+        else 
+        {
+            System.out.println("The character entered is a consonant");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Loops (for, while, do-while)
+18) Print numbers from 1 to 100.
+
+public class Problem1 {
+    public static void main(String[] args) {
+        int num =1;
+        for(int i=num; i<=100; i++)
+        {
+            System.out.println(i);
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+19) Print all even numbers from 1 to 100.
+
+import java.util.Scanner;
+public class Problem2{
+    public static void main(String[] args)
+    {
+        int first,last;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first number: ");
+        first = sc.nextInt();
+        System.out.println("Enter the last number: ");
+        last = sc.nextInt();
+
+        System.out.println("The even numbers from first to last number are:");
+        for(int i=first; i<=last; i++)  
+        {
+            if(i%2==0)
+            {
+                System.out.println(i);
+            }
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+20)  Print a multiplication table.
+
+import java.util.Scanner;
+public class Problem3 {
+    public static void main(String[] args) {
+        int num;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number for which you want the multiplication table: ");
+        num = sc.nextInt();
+        for(int i=1; i<=100; i++)
+        {
+            System.out.printf("%d x %d = %d \n",num, i, num*i);
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+21) Find the sum of the first n natural numbers.
+
+import java.util.Scanner;
+public class Problem4_1 {
+    public static void main(String[] args) {
+        int sum = 0;
+        int n;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of n: ");
+        n = sc.nextInt();
+        for(int i=1; i<=n; i++)
+        {
+        sum = sum + i;
+        }
+        System.out.println("The sum of first n natural numbers is: " + sum);    
+    }
+}
+
+OR (ALTERNATE PROCESS)
+
+import java.util.Scanner;
+public class Problem4_2 {
+    public static void main(String[] args)
+    {
+        int n;
+        int sum;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of n: ");
+        n = sc.nextInt();
+        sum = (n*(n+1))/2;
+        System.out.println("The sum of first n natural numbers is: " + sum);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+22) Find the factorial of a number.
+
+import java.util.Scanner;
+public class Factorial {
+    public static void main(String[] args) {
+        int n;
+        int factorial;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of n whose factorial to be finded: ");
+        n = sc.nextInt();
+       factorial = 1;
+        
+            for(int i=1; i<=n; i++)
+            {
+                factorial = factorial * i;
+                
+            }
+        
+        System.out.println("The factorial of n is: " + factorial);
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+23)  Count the digits of a number.
+
+import java.util.Scanner;
+public class Count {
+    public static void main(String[] args) {
+        int num;
+        int count;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        count = 0;
+        for(int i=0; i<=num; i++)
+        {
+            num = num/10;
+            count++;
+        }
+        System.out.println("The number of digits in the entered number is: " + count);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+24) Reverse a number.
+
+import java.util.Scanner;
+public class Reverse {
+    public static void main(String[] args) {
+        int num,reverse,d;
+        reverse = 0;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        for(int i=0; i<=num ; i++)
+        {
+            d=num%10;
+            reverse = reverse * 10 + d;
+            num=num/10;
+        }
+        System.out.println("The reverse of the number entered is: " + reverse);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+25) Check whether a number is a palindrome.
+
+import java.util.Scanner;
+public class Palindrome{
+    public static void main(String[] args)
+    {
+        int num,d,reverse,original;
+        reverse = 0;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        original = num;
+        while(num!=0)
+        {
+            d = num%10;
+            reverse = reverse * 10 + d;
+            num = num/10;
+        }
+        if(original == reverse)
+        {
+            System.out.println("The number is a palindrome");
+        }
+        else 
+        {
+            System.out.println("The number is not a palindrome");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+26) Check whether a number is prime
+
+import java.util.Scanner;
+public class Prime{
+    public static void main(String[] args) {
+        int num;
+        boolean is_Prime;
+        is_Prime = true;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        for(int i=2; i*i<=num; i++)
+        {
+            if(num%i==0)
+            {
+                is_Prime = false;
+                break;
+            
+            }
+            else 
+            {
+                 is_Prime = true;
+                 break;
+            }
+        }
+        if(is_Prime == true)
+        {
+             System.out.println("The number is a prime number");
+        }
+        else if(is_Prime == false)
+        {
+            System.out.println("The number is not a prime number");
+        }
+      
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+27) Print the Fibonacci sequence.
+
+import java.util.Scanner;
+public class Fibonacci{
+    public static void main(String[] args)
+    {
+        int n;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of n: ");
+        n = sc.nextInt();
+        int first,second,next;
+        first=0;
+        second=1;
+        for(int i=0; i<n; i++) {
+            if(i>0)
+            {
+                System.out.print(",");
+            }
+        System.out.print(first);
+        next = first+second;
+        first = second;
+        second = next;
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Phase 2: Essential programming skills
+Patterns
+28) Print a square of stars.
+
+import java.util.Scanner;
+public class Pattern1{
+    public static void main(String[] args)
+    {
+        int n;
+        Scanner sc = new Scanner(System.in);
+        // Print a square of stars where n is the number of rows 
+        System.out.println("Enter the size of the square: ");
+        n = sc.nextInt();
+        for(int i=0; i<n ; i++) // rows
+        {
+            for(int j=0; j<n; j++) // columns
+            {
+                System.out.print("*");
+            }
+            System.out.println("");
+
+        }
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+29)  Print a right-angled triangle of stars.
+
+import java.util.Scanner;
+public class Pattern2{
+    public static void main(String[] args) {
+        int n; // n is number of rows
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of rows: ");
+        n = sc.nextInt();
+        for(int i=1; i<=n; i++)
+        {
+            for(int j=1; j<=i; j++)
+            {
+                System.out.print("*");
+            }
+            System.out.println("");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+30) Print an inverted triangle.
+
+import java.util.Scanner;
+public class Pattern3{
+    public static void main(String[] args)
+    {
+        int n; // number of rows
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of rows: ");
+        n = sc.nextInt();
+        for(int i=n; i>=1; i--)
+        {
+            for(int j=1; j<=i; j++)
+            {
+                System.out.print("*");
+            }
+            System.out.println("");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+31) Print a pyramid pattern.
+
+import java.util.Scanner;
+public class Pattern4{
+    public static void main(String[] args) {
+        int n; //number of rows
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number of rows: ");
+        n = sc.nextInt();
+        for(int i=1; i<=n; i++) //rows outer loop
+        {
+            for(int j=1; j<=n-i; j++) //Inner loop 1 for spaces
+            {
+                System.out.print(" ");
+            }
+            for(int k=1; k<=2*i-1; k++) //Inner loop 2 for stars
+            {
+                System.out.print("*");
+            }
+            System.out.println("");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+32) Print a number triangle.
+
+import java.util.Scanner;
+public class Pattern5{
+    public static void main(String[] args) {
+        int n; //rows
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the number of rows: ");
+        n = sc.nextInt();
+        System.out.println("");
+        for(int i=1; i<=n; i++)
+        {
+            for(int j=1; j<=i; j++)
+            {
+                System.out.print(j);
+            }
+            System.out.println("");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Methods
+33)Create a method to add two numbers.
+
+import java.util.Scanner;
+public class Method1{
+    public static int Add(int x, int y)
+    {
+        return x+y;
+    }
+    public static void main(String[] args){
+        int a,b;
+        int sum;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the value of first number: ");
+        a = sc.nextInt();
+        System.out.println("Enter the value of second number: ");
+        b = sc.nextInt();
+        sum = Add(a,b);
+        System.out.println("The sum of the numbers is: " +sum);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+34) Create a method to check even or odd.
+
+import java.util.Scanner;
+public class Method2{
+    public static void Checker(int n)
+    {
+        if(n%2==0)
+        {
+            System.out.println("The number is even");
+        }
+        else 
+        {
+            System.out.println("The number is odd");
+        }
+    }
+    public static void main(String[] args)
+    {
+        int num;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        Checker(num);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+35) Create a method that returns the largest of three numbers
+
+import java.util.Scanner;
+public class Method3{
+    public static void Largest(int a, int b, int c)
+    {
+        if(a>b && a>c)
+        {
+            System.out.printf("%d is the largest number", a);
+        }
+        else if(b>a && b>c)
+        {
+            System.out.printf("%d is the largest number", b);
+        }
+        else 
+        {
+            System.out.printf("%d is the largest number", c);
+        }
+    }
+    public static void main(String[] args)
+    {
+        int num1,num2,num3;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first number: ");
+        num1 = sc.nextInt();
+        System.out.println("Enter the second number: ");
+        num2 = sc.nextInt();
+        System.out.println("Enter the third number: ");
+        num3 = sc.nextInt();
+        Largest(num1, num2, num3);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+36) Create a method to calculate factorial.
+
+import java.util.Scanner;
+public class Method4{
+    public static int factorial(int n)
+    {
+        if(n==1 || n==0)
+        {
+            return 1;
+        }
+        else
+        {
+            return n*factorial(n-1);
+        }
+    }
+    public static void main(String[] args)
+    {
+        int num;
+        int result;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number whose factorial you want: ");
+        num = sc.nextInt();
+    result = factorial(num);
+    System.out.printf("The factorial of %d is %d",num, result);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+37) Create a method to check whether a number is prime.
+
+import java.util.Scanner;
+public class Method5{
+    public static void Prime(int n)
+    {
+        
+        if(n<=1)
+        {
+            System.out.printf("%d is neither prime nor composite number", n);
+            return;
+        }
+        boolean is_Prime = true;
+    for(int i=2; i*i<=n; i++)
+       { 
+        if(n%i==0)
+        {
+            is_Prime = false;
+            break;
+        }
+        else 
+        {
+            is_Prime = true;
+            break;
+        }
+    }
+    
+    if(is_Prime==true)
+    {
+        System.out.printf("The %d is a prime number",n);
+    }
+    else 
+    {
+        System.out.printf("The %d is not a prime number",n);
+    }
+    }
+    public static void main(String[] args)
+    {
+        int num;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the number: ");
+        num = sc.nextInt();
+        Prime(num);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+38) Demonstrate method overloading.
+
+public class Method6{
+    public static int add(int a, int b)
+    {
+        return a+b;
+    }
+    public static int add(int a, int b, int c)
+    {
+        return a+b+c;
+    }
+    public static double add(double a, double b)
+    {
+        return a+b;
+    }
+    public static double add(double a, double b, double c)
+    {
+        return a+b+c;
+    }
+    public static void displayInfo(String name, int id)
+    {
+        System.out.println("Name: " + name + ", ID: " + id);
+    }
+    public static void displayInfo(int id, String name)
+    {
+        System.out.println("ID: " + id + ", Name: " + name);
+    }
+    public static void main(String[] args)
+    {
+    Method6 overloading = new Method6();
+    System.out.println("Sum of 2 integers: " +overloading.add(10,20));
+    System.out.println("Sum of 3 integers: " +overloading.add(10,20,30));
+    System.out.println("The sum of 2 decimal numbers is: " +overloading.add(10.5, 5.5));
+    System.out.println("The sum of 3 decimal numbers is: " +overloading.add(10.5, 0.5, 10.5));
+    displayInfo(7, "Arka Prava De");
+    displayInfo("Arka Prava De", 7);
+    }
+}
+// METHOD OVERLOADING MEANS MULTIPLE METHODS WITHIN A SAME CLASS WITH SAME NAME BUT WITH DIFFERENT PARAMETERS TYPES OR NUMBERS OR DIFFERENT ORDER OF SAME TYPE PARAMETERS
+// CRITERIA 1: DIFFERENT TYPE OF PARAMETERS INT,FLOAT,DOUBLE,STRING
+// CRITERIA 2: NUMBER OF SAME TYPE PARAMETERS 2 INT, 3 INT, 4 INT
+// CRITERIA 3: DIFFERENT ORDER OF SAME PARAMETERS INT, STRING OR STRING, INT
+-----------------------------------------------------------------------------------------------------------
+
+39) Explain the difference between parameters and arguments through code
+
+import java.util.Scanner;
+public class Method7{
+    public static int Result(int a, int b){
+        // a and b are called parameters of the result Method
+        // They are empty variables waiting to receive data.
+        return a*b;
+    }
+    public static void main(String[] args) {
+        int length, breadth, Area;
+        // Finding out the Area of the rectangle using methods in java
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the length of the Rectangle: ");
+        length = sc.nextInt();
+        System.out.println("Enter the breadth of the rectangle: ");
+        breadth = sc.nextInt();
+        Area = Result(length,breadth);
+        // length and breadth are the values passed to Result Method so these are called arguments
+        System.out.println("The area of the rectangle is " + Area);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Arrays
+40) Read and print array elements.
+
+import java.util.Scanner;
+public class Arrays1{
+    public static void main(String[] args)
+    {
+     int size;
+     int[] arr = new int[1000]; // Holds 1000 integers
+     Scanner sc = new Scanner(System.in);
+     System.out.println("Enter the size of the Array: ");
+     size = sc.nextInt();
+     for(int i=0; i<size; i++) 
+        {
+            System.out.printf("Enter element with index %d: ",i);
+            arr[i] = sc.nextInt();
+        }  
+        System.out.print("The elements of the Array is: ");
+        for(int j=0; j<size; j++)
+        {
+            System.out.print(arr[j] + " ");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+41) Find the sum and average of an array.
+
+import java.util.Scanner;
+public class Arrays2{
+    public static void main(String[] args)
+    {
+        double sum = 0;
+        int size;
+        double average;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the array: ");
+        size = sc.nextInt();
+        double[] arr = new double[size];
+        for(int i=0; i<size; i++) 
+        {
+            System.out.printf("Enter element with index %d: ",i);
+            arr[i] = sc.nextDouble();
+        }
+        System.out.print("Array Elements: ");
+        for(int j=0; j<size; j++)
+        {
+            System.out.print(arr[j] + ",");
+            sum = sum + arr[j];
+        }
+        System.out.println("");
+        System.out.println("The sum of the Array Elements is: " + sum);
+        average = (float) (sum/size);
+        System.out.println("The average of all the elements in Array is: " + average);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+42) Find the largest and smallest element.
+
+import java.util.Scanner;
+public class Arrays3{
+    public static void main(String[] args) {
+        int size;
+        int smallest, largest;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        for(int i=0; i<size; i++) 
+        {
+            System.out.print("Enter element: ");
+            arr[i] = sc.nextInt();
+        }
+        //Print all elements of the Array
+        System.out.print("The Array Elements: ");
+        for(int x=0; x<size; x++)
+        {
+            System.out.print(arr[x] + ",");
+        }
+        System.out.println(" ");
+        smallest = arr[0];
+        largest = arr[0];
+        for(int j=1; j<size; j++)
+        {
+            if(arr[j]<smallest)
+            {
+                smallest = arr[j];
+            }
+        }
+        for(int k=1; k<size; k++)
+        {
+            if(arr[k]>largest)
+            {
+                largest = arr[k];
+            }
+        }
+        System.out.println("The largest element is: " + largest);
+        System.out.println("The smallest element is: " + smallest);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+43) Find the second-largest element.
+
+import java.util.Scanner;
+public class Arrays4{
+    public static void main(String[] args)
+    {
+        int size;
+        int largest, secondLargest;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        largest = Integer.MIN_VALUE;
+        secondLargest = Integer.MIN_VALUE;
+        //GET ARRAY ELEMENTS
+        for(int a=0; a<size; a++)
+        {
+            System.out.print("Enter element: ");
+            arr[a] = sc.nextInt();
+        }
+        for(int i=0; i<size; i++)
+        {
+            if(arr[i]>largest)
+        { 
+            secondLargest = largest;
+            largest = arr[i];
+        }
+          else if(arr[i]<largest && arr[i]>secondLargest)
+        {
+            secondLargest = arr[i];
+        }
+    }
+    
+    System.out.print("Array Elements:-");
+    for(int j=0; j<size; j++)
+    {
+        System.out.print(arr[j] + ",");
+    }
+    System.out.println(" ");
+    System.out.println("The largest element in the Array is: " + largest);
+    System.out.println("The second largest element in the Array is: " + secondLargest);
+    if(secondLargest==Integer.MIN_VALUE)
+    {
+        System.out.println("No distinct second largest element exists in the Array");
+    }
+} }
+-----------------------------------------------------------------------------------------------------------
+
+44) Reverse an array.
+
+import java.util.Scanner;
+public class Arrays5{
+    public static void main(String[] args)
+    {
+    int size;
+    int temp;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the size of the Array: ");
+    size = sc.nextInt();
+    int arr[] = new int[size];
+    for(int a=0; a<size; a++)
+    {
+        System.out.print("Enter element: ");
+        arr[a] = sc.nextInt();
+    }
+    //Print Original Array
+    System.out.print("Original Array Elements: ");
+    for(int b=0; b<size; b++)
+    {
+        System.out.print(arr[b] + ",");
+    }
+    System.out.println(" ");
+    for(int i=0, j=size-1; i<j; i++, j--)
+    {
+                temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            
+    }
+    System.out.print("Reversed Array Elements: ");
+    for(int c=0; c<size; c++)
+    {
+        System.out.print(arr[c] + ",");
+    }
+    
+}
+}
+-----------------------------------------------------------------------------------------------------------
+
+45) Count even and odd elements.
+
+import java.util.Scanner;
+public class Arrays6{
+    public static void main(String[] args)
+    {
+        int size;
+        int even_count = 0;
+        int odd_count = 0;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        // Get Array Elements
+        for(int i=0; i<size; i++)
+        {
+            System.out.print("Enter the element: ");
+            arr[i] = sc.nextInt();
+        }
+        // Print Array Elements
+        System.out.print("Array Elements: ");
+        for(int j=0; j<size; j++)
+        {
+            System.out.print(arr[j] + ",");
+        }
+        System.out.println(" ");
+        for(int k=0; k<size; k++)
+        {
+            if(arr[k]%2==0)
+            {
+                even_count++;
+            }
+            else
+            {
+                odd_count++;
+            }
+        }
+        System.out.println("Odd Count: " + odd_count);
+        System.out.println("Even Count: " + even_count);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+46)  Search for an element using linear search.
+
+import java.util.Scanner;
+public class Arrays7{
+    public static void main(String[] args)
+    {
+    int size;
+    int target;
+    int index =-1;
+    boolean isFound = false;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the size of the Array: ");
+    size = sc.nextInt();
+    // Input elements of Array
+    int arr[] = new int[size];
+    for(int i=0; i<size; i++)
+    {
+        System.out.print("Enter element: ");
+        arr[i]=sc.nextInt();
+    }
+    
+    //Find Target Element
+    System.out.print("Enter your Target Element you want to search in the Array: ");
+    target = sc.nextInt();
+    for(int k=0; k<size; k++)
+    {
+        if(arr[k]==target)
+        {
+              isFound = true;
+              index = k;
+        }
+    }
+    if(isFound==true)
+    {
+        System.out.printf("Element found at index %d \n",index);
+    }
+    else 
+    {
+        System.out.println("Element not found in the Array");
+    }
+    
+    
+    //Print Array Elements
+    System.out.print("Array Elements: ");
+    for(int j=0; j<size; j++)
+    {
+        System.out.print(arr[j] + ",");
+    }
+    System.out.println("");
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+47) Sort an array.
+
+import java.util.Scanner;
+public class Arrays8{
+    public static void main(String[] args)
+    {
+        int size;
+        int temp;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        // Get Array Elements Input
+        for(int a=0; a<size; a++)
+        {
+            System.out.print("Enter Element: ");
+            arr[a] = sc.nextInt();
+        }
+        // Print Original Array Before Sorting
+        System.out.print("Original Array Elements before sorting: ");
+        for(int b=0; b<size; b++)
+        {
+            System.out.print(arr[b] + ",");
+        }
+        System.out.println(" ");
+        //Sorting--- nested Loop
+        for(int i=0 ; i<size-1; i++)
+        {
+            for(int j=0; j<size-1-i; j++)
+            {
+                if(arr[j]>arr[j+1])
+                {
+                    temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                }
+            }
+        }
+        // Print array after sorting
+        System.out.print("Array after Sorting: ");
+        for(int k=0; k<size; k++)
+        {
+            System.out.print(arr[k] + ",");
+        }
+        System.out.println(" ");
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+48)  Find duplicate elements.
+
+import java.util.Scanner;
+public class Arrays9{
+    public static void main(String[] args)
+    {
+    int size;
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter the size of the Array: ");
+    size = sc.nextInt();
+    int[] arr = new int [size];
+    //Input array elements
+    for(int a=0; a<size; a++)
+    {
+        System.out.print("Enter Element: ");
+        arr[a] = sc.nextInt();
+    }
+    for(int i=0; i<size; i++)
+    {
+        for(int j=i+1; j<size; j++)
+        {
+            if(arr[i]==arr[j])
+            {
+                System.out.println("Duplicate element found: " +arr[i]);
+            }
+        }
+    }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+49) Remove duplicates from a sorted array.
+
+import java.util.Scanner;
+public class Arrays10{
+    public static void main(String[] args)
+    {
+        int size;
+        int temp;
+        int x = 0;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        // Get Array Elements
+        for(int a=0; a<size; a++)
+        {
+            System.out.print("Enter Element: ");
+            arr[a] = sc.nextInt();
+        }
+        //Print Array before Sorting
+        System.out.print("Array Before Sorting: ");
+        for(int b=0; b<size; b++)
+        {
+            System.out.print(arr[b] + ",");
+        }
+        System.out.println("");
+        // Sort Array Elements using BUBBLE SORT
+        for(int i=0; i<size-1; i++)
+        {
+            for(int j=0; j<size-1-i; j++)
+            {
+                if(arr[j]>arr[j+1])
+                {
+                temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+                }
+            }
+        }
+        System.out.println("");
+        // Print Sorted Array
+        System.out.print("Array after sorting: ");
+        for(int k=0; k<size; k++)
+        {
+            System.out.print(arr[k] + ",");
+        }
+        //Checking Duplicate Elements
+        for(int y=1; y<size; y++)
+        {
+            if(arr[x]!=arr[y])
+            {
+                x++;
+                arr[x] = arr[y];
+            }
+        }
+        int Count = x+1;
+        System.out.println(" ");
+        // To print only unique elements
+        System.out.print("Unique Elements: ");
+        for(int z=0; z<Count; z++)
+        {
+            System.out.print(arr[z] + ",");
+        }
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+50)  Merge two arrays.
+
+import java.util.Scanner;
+public class Arrays11{
+    public static void main(String[] args)
+    {
+    int size1,size2;
+    int temp;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the size of the first Array: ");
+    size1 = sc.nextInt();
+    System.out.println("Enter the size of the second Array: ");
+    size2 = sc.nextInt();
+    int[] arr1 = new int[size1];
+    int[] arr2 = new int[size2];
+    int[] result = new int[size1+size2];
+    //Input Elements of Array1
+    System.out.println("Enter Elements of Array1: ");
+    for(int a=0; a<size1; a++)
+    {
+        System.out.print("Enter Element: ");
+        arr1[a] = sc.nextInt();
+    }
+    //Input Elements of Array2
+    System.out.println("Enter Elements of Array2: ");
+    for(int b=0; b<size2; b++)
+    {
+        System.out.print("Enter Element: ");
+        arr2[b] = sc.nextInt();
+    }
+    int size = size1+size2;
+    // Merge two Arrays
+    for(int i=0; i<size1; i++)
+    {
+        result[i] = arr1[i]; 
+    }
+    for(int j=0; j<size2; j++)
+    {
+        result[size1+j]=arr2[j];
+    }
+    //Print Array1
+    System.out.println("Array1 Elements: ");
+    for(int a=0; a<size1; a++)
+    {
+        System.out.print(arr1[a] + ",");
+    }
+    System.out.println(" ");
+    //Print Array2
+    System.out.println("Array2 Elements: ");
+    for(int b=0; b<size2; b++)
+    {
+        System.out.print(arr2[b] + ",");
+    }
+    System.out.println(" ");
+    // Print Result Array
+    System.out.println("Resultant Array is---->");
+    for(int k=0; k<size; k++)
+    {
+        System.out.print(result[k] + ",");
+    }
+    // For Sorting the Result using BUBBLE SORT
+    
+    for(int x=0; x<size; x++)
+    {
+        for(int y=0; y<size-1-x; y++)
+        {
+            if(result[y]>result[y+1])
+            {
+                temp = result[y];
+                result[y] = result[y+1];
+                result[y+1] = temp;
+            }
+        }
+    }
+    // PRINT SORTED ARRAY
+    System.out.println(" ");
+    System.out.println("RESULTANT SORTED ARRAY: ");
+    for(int z=0; z<size; z++)
+    {
+        System.out.print(result[z] + ",");
+    }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+51) Find the missing number in a sequence.
+
+import java.util.Scanner;
+public class Arrays12{
+    public static void main(String[] args)
+    {
+        int size;
+        int n;
+        int sum =0;
+        int MissingNumber;
+       
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size];
+        n = size+1; //SINCE INDEXING WILL GO TILL SIZE +1 INCLUDING 0 INDEX
+         int ExpectedSum = (n*(n+1))/2;
+        //Input Array Elements
+        for(int i=0; i<size; i++)
+        {
+            System.out.print("Enter Element: ");
+            arr[i] = sc.nextInt();
+        }
+        //PRINT ARRAY ELEMENTS
+        System.out.println("ARRAY ELEMENTS: ");
+        for(int j=0; j<size; j++)
+        {
+            System.out.print(arr[j] + ",");
+            sum = sum + arr[j];
+        }
+        MissingNumber = ExpectedSum - sum;
+        System.out.println(" ");
+        System.out.printf("The missing number is %d \n",MissingNumber);
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Strings
+52) Reverse a string.
+
+import java.util.Scanner;
+public class Strings1{
+    public static void main(String[] args)
+    {
+    String Original;
+    String Reverse= " ";
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the string you want to reverse: ");
+    Original = sc.nextLine();
+    for(int i=Original.length()-1; i>=0; i--)
+    {
+        Reverse = Reverse + Original.charAt(i);
+    }
+    System.out.println("Original String is: " + Original);
+    
+    System.out.println("Reversed String is: " + Reverse);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+53) Check whether a string is a palindrome.
+
+import java.util.Scanner;
+public class Strings2{
+    public static void main(String[] args) {
+        String Original;
+        String Reverse = "";
+        boolean is_Palindrome = false;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a String: ");
+        Original = sc.nextLine();
+        for(int i=Original.length()-1; i>=0; i--)
+        {
+            Reverse = Reverse + Original.charAt(i);
+        }
+        System.out.println("Original String is: " +Original);
+        System.out.println("Reversed String is: " + Reverse);
+
+        if(Original.equals(Reverse))
+        {
+           is_Palindrome = true;
+        }
+        else 
+        {
+            is_Palindrome = false;
+        }
+        if(is_Palindrome==true)
+        {
+            System.out.println("String is Palindrome");
+        }
+        else
+        {
+            System.out.println("String is not a Palindrome");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+54) Count vowels and consonants.
+
+import java.util.Scanner;
+public class Strings3{
+    public static void main(String[] args)
+    {
+        int vowels=0;
+        int consonants=0;
+        String VowelLetters="";
+        String ConsonantLetters="";
+        Scanner sc = new Scanner(System.in);
+        String Sentence;
+        System.out.println("Enter the sentence: ");
+        Sentence = sc.nextLine();
+          Sentence = Sentence.toLowerCase();
+        for(int i=0; i<Sentence.length(); i++)
+        {
+            if(Sentence.charAt(i)=='a' || Sentence.charAt(i)=='e' || Sentence.charAt(i)=='i' || Sentence.charAt(i)=='o' || Sentence.charAt(i)=='u')
+            {
+                vowels++;
+                VowelLetters = VowelLetters + Sentence.charAt(i);
+            }
+            else if(Sentence.charAt(i)>='a' && Sentence.charAt(i)<='z')
+            {
+                consonants++;
+                ConsonantLetters = ConsonantLetters + Sentence.charAt(i);
+            }
+        }
+        System.out.println("");
+        System.out.println("The number of vowels in the sentence is: " + vowels);
+        System.out.print("VOWELS: ");
+        for(int j=0; j<VowelLetters.length(); j++)
+        {
+            System.out.print(VowelLetters.charAt(j) + ",");
+        }
+        System.out.println("");
+        System.out.println("The number of consonants in the sentence is: " + consonants);
+         System.out.print("CONSONANTS: ");
+         for(int k=0; k<ConsonantLetters.length(); k++)
+         {
+            System.out.print(ConsonantLetters.charAt(k) + ",");
+         }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+55) Count the number of words in a sentence.
+
+import java.util.Scanner;
+public class Strings4{
+    public static void main(String[] args) {
+        int count=0;
+        String Sentence;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Sentence: ");
+        Sentence = sc.nextLine();
+        for(int i=0; i<Sentence.length(); i++)
+        {
+            if(Sentence.charAt(i)!=' ' && (i==0 || Sentence.charAt(i-1)==' '))
+            {
+                count++;
+            }
+        }
+        System.out.println("The number of words in the Sentence is: " +count);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+56)  Count the frequency of each character.
+
+import java.util.Scanner;
+public class Strings5{
+    public static void main(String[] args)
+    {
+    String Sentence;
+    int count;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the Sentence: ");
+    Sentence = sc.nextLine();
+    for(int i=0; i<Sentence.length(); i++)
+    {
+        boolean alreadyCounted = false;
+       count = 0;
+       for(int k=0; k<i; k++)
+       {
+        if(Sentence.charAt(i)==Sentence.charAt(k))
+        {
+            // Character already counted
+            alreadyCounted = true;
+            break;
+        }
+       }
+       if(alreadyCounted)
+       {
+        continue;
+       }
+        for(int j=0; j<Sentence.length(); j++)
+        {
+            if(Sentence.charAt(i)==Sentence.charAt(j))
+            {
+                count++;
+            }
+        }
+          System.out.println(Sentence.charAt(i) + "=" + count);
+          
+    }
+  
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+57)  Find duplicate characters.
+
+import java.util.Scanner;
+public class Strings6{
+    public static void main(String[] args)
+    {
+        String Sentence;
+        String Duplicate = "";
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Sentence: ");
+        Sentence = sc.nextLine();
+        for(int i=0; i<Sentence.length(); i++)
+        {
+            for(int j=i+1; j<Sentence.length(); j++)
+            {
+                if(Sentence.charAt(i)==Sentence.charAt(j) && Duplicate.indexOf(Sentence.charAt(i))==-1)
+                {
+                    Duplicate = Duplicate + Sentence.charAt(i);
+                }
+            }
+        }
+        if(Duplicate=="")
+        {
+            System.out.println("NO DUPLICATE CHARACTERS EXIST IN THE STRING");
+        }
+        else {
+         System.out.print("DUPLICATE ELEMENTS: ");
+        for(int k=0; k<Duplicate.length(); k++)
+        {
+            System.out.print(Duplicate.charAt(k) + ",");
+        }
+    }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+58) Check whether two strings are anagrams.
+
+import java.util.Scanner;
+public class Strings7{
+    public static void main(String[] args)
+    {
+        String str1,str2;
+        int count1, count2;
+        boolean is_Anagram = true; //ANAGRAM MEANS TWO STRING LENGTHS SAME ALONG WITH SAME FREQUENCY OF CHARACTERS
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the first String: ");
+        str1 = sc.nextLine();
+        System.out.println("Enter the second String: ");
+        str2 = sc.nextLine();
+        if(str1.length()!=str2.length())
+        {
+            System.out.println("Strings are not anagrams");
+        }
+        else {
+           
+            for(int i=0; i<str1.length(); i++)
+            {
+                count1 = 0;
+                for(int j=0; j<str2.length(); j++)
+                {
+                    if(str1.charAt(i)==str2.charAt(j))
+                    {
+                        count1++;
+                    }
+                }
+                count2 = 0;
+                for(int k=0; k<str1.length(); k++)
+            {
+                if(str1.charAt(i)==str1.charAt(k))
+                {
+                    count2++;
+                }
+            }
+             if(count1!=count2)
+            {
+                is_Anagram = false;
+                break;
+            }
+            else 
+            {
+                is_Anagram = true;
+            }
+            }
+           
+            
+        }
+        if(is_Anagram)
+        {
+            System.out.println("Strings are Anagrams");
+        }
+        else {
+            System.out.println("Strings are Not Anagrams");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+59) Remove spaces from a string.
+
+import java.util.Scanner;
+public class Strings8{
+    public static void main(String[] args)
+    {
+    String Sentence;
+    String Result="";
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the Sentence: ");
+    Sentence = sc.nextLine();
+    for(int i=0; i<Sentence.length(); i++)
+    {
+    if(Sentence.charAt(i) != ' ')
+    {
+    Result = Result + Sentence.charAt(i);
+    }
+    }
+    System.out.println("The resultant String without space is: " + Result);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+60) Find the first non-repeating character.
+
+import java.util.Scanner;
+public class Strings9{
+    public static void main(String[] args)
+    {
+        //First non repeating character means char with count 1
+        int count;
+        String Sentence;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Sentence: ");
+        Sentence = sc.nextLine();
+        
+        for(int i=0; i<Sentence.length(); i++)
+        {
+            count = 0;
+            for(int j=0; j<Sentence.length(); j++)
+            {
+                if(Sentence.charAt(i)==Sentence.charAt(j))
+                {
+                    count++;
+                }
+               
+            }
+             if(count==1)
+                {
+                    System.out.println("The first Non Repeating Character is: " +Sentence.charAt(i));
+                    break;
+                }
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+61) Compare == with .equals().
+
+import java.util.Scanner;
+public class Strings10{
+    public static void main(String[] args)
+    {
+    String str1 = "Java";
+    String str2 = new String("Java");
+    System.out.println(str1==str2); //str1==str2 checks whether they are pointing towards same object
+    System.out.println(str1.equals(str2)); //str1.equals(str2) means it checks contents
+    System.out.println("");
+    // == checks whether pointing towards same object
+    // .equals checks the contents of the two strings
+    String a = "Hello";
+    String b = "Hello"; // a==b true since pointing towards same object Hello or same String
+    String c = new String("Hello"); //a==c is false because a and c are pointing towards different objects as c creates a new object string called Hello
+    System.out.println(a==b); 
+    System.out.println(a==c);
+    System.out.println(b==c);
+    System.out.println(a.equals(b)); //a,b,c are equal because content of strings are equal so a.equals(b), b.equals(c), a.equals(c) all give true
+    System.out.println(a.equals(c));
+    System.out.println(b.equals(c));
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+62) Practice StringBuilder by reversing a string.
+
+import java.util.Scanner;
+public class Strings11{
+    public static void main(String[] args)
+    {
+    String str;
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the String You Want to Reverse: ");
+    str = sc.nextLine();
+    StringBuilder sb = new StringBuilder(str);
+    sb.reverse();
+    System.out.println("The Reversed String is: " + sb.toString());
+    }
+}
+
+ANOTHER PROCESS 
+
+import java.util.Scanner;
+public class Strings12 {
+    public static void main(String[] args)
+    {
+        //without reverse function using String Builder Reverse the String
+        String str;
+        StringBuilder Reverse = new StringBuilder("");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the String: ");
+        str = sc.nextLine();
+        for(int i=str.length()-1; i>=0; i--)
+        {
+            Reverse.append(str.charAt(i));
+        }
+        System.out.println("The Reverse of the String taken as input is " + Reverse.toString());
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Phase 3: Object-oriented programming (OOP)
+Classes and objects
+63) Create a Student class with name, roll number and marks.
+
+import java.util.Scanner;
+class Student {
+    String name;
+    int roll_number;
+    double marks;
+}
+public class OOPS1{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        Student s1 = new Student(); //s1 object created from Student class
+        System.out.println("Enter the name of the first student: ");
+        s1.name = sc.nextLine();
+        System.out.println("Enter the roll number of first student: ");
+        s1.roll_number = sc.nextInt();
+        System.out.println("Enter the marks of the first student: ");
+        s1.marks = sc.nextDouble();
+        
+        System.out.println("The name of the student is: " + s1.name);
+        System.out.println("The roll number of the student is: " + s1.roll_number);
+        System.out.println("The marks of the student is: " + s1.marks);
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+64) Create a BankAccount class with deposit and withdrawal methods.
+
+import java.util.Scanner;
+class BankAccount{
+    String accountHolder;
+    int accountNumber;
+    double balance;
+   void deposit (double amount)
+    {
+    if(amount>0)
+    {
+        balance = balance + amount;
+        System.out.println("The updated Balance after depositing amount is " + balance);
+    }
+    }
+    void withdraw (double amount)
+    {
+        if(amount>0 && amount<=balance)
+        {
+            balance = balance - amount;
+            System.out.println("The updated Balance after withdrawing amount is " + balance);
+        }
+        else 
+        {
+            System.out.println("Insufficient balance in the Bank Account ");
+        }
+    }
+    void display()
+    {
+        System.out.println("Account Holder Name: " + accountHolder);
+        System.out.println("Account Number: " + accountNumber);
+        System.out.println("Account Current Balance: " + balance);
+    }
+
+}
+public class OOPS2{
+    public static void main(String[] args) {
+        BankAccount b1 = new BankAccount();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Account Holder Name: ");
+        b1.accountHolder = sc.nextLine();
+        System.out.println("Enter Account Number: ");
+        b1.accountNumber = sc.nextInt();
+        System.out.println("Enter Current Balance: ");
+        b1.balance = sc.nextDouble();
+        int option;
+        double amount;
+        System.out.println("Enter Option 1 for deposit or Option 2 for withdrawal: ");
+        option = sc.nextInt();
+        if(option==1)
+        {
+            System.out.println("How much amount you want to deposit?");
+            amount = sc.nextDouble();
+            b1.deposit(amount);
+        }
+        else if(option==2)
+        {
+            System.out.println("How much amount you want to withdraw?");
+            amount = sc.nextDouble();
+            b1.withdraw(amount);
+        }
+        b1.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+65) Create a Rectangle class to calculate area.
+
+import java.util.Scanner;
+class Rectangle{
+    double length;
+    double breadth;
+    double result;
+    void display(double length, double breadth)
+    {
+        result = length * breadth;
+        System.out.println("The length of the Rectangle is: " + length);
+        System.out.println("The breadth of the Rectangle is: " + breadth);
+        System.out.println("The area of the Rectangle is: " + result);
+    }
+}
+public class OOPS3{
+    public static void main(String[] args) {
+     Rectangle r1 = new Rectangle();
+     Scanner sc = new Scanner(System.in);
+     System.out.println("Enter the length of the Rectangle: ");
+     r1.length = sc.nextDouble();
+     System.out.println("Enter the breadth of the Rectangle: ");
+     r1.breadth = sc.nextDouble();
+     r1.display(r1.length, r1.breadth);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+66) Create an Employee class and display employee details.
+
+import java.util.Scanner;
+class Employee {
+    String name;
+    double salary;
+    int id;
+    String dept;
+    String location;
+    void display(){
+        System.out.println("The name of the Employee is " + name);
+        System.out.println("The salary of the Employee is " + salary);
+        System.out.println("The Employee ID is " + id);
+        System.out.println("The Department to which Employee belongs to: " + dept);
+        System.out.println("The Current Location of the Employee is: " + location);
+    }
+
+}
+public class OOPS4{
+    public static void main(String[] args)
+    {
+        Employee e1 = new Employee();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the Name of the Employee: ");
+        e1.name = sc.nextLine();
+        System.out.println("Enter the salary of the Employee: ");
+        e1.salary = sc.nextDouble();
+        System.out.println("Enter the Employee ID: ");
+        e1.id = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Enter the Department of the Employee: ");
+        e1.dept = sc.nextLine();
+        System.out.println("Enter the current location of the Employee: ");
+        e1.location = sc.nextLine();
+
+        e1.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Constructors and this keyword
+67) Create a class with a default constructor.
+
+import java.util.Scanner;
+class Student {
+    String name;
+    int roll;
+    double marks;
+
+    Student() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Name: ");
+        name = sc.nextLine();
+        System.out.println("Enter Roll Number: ");
+        roll = sc.nextInt();
+        System.out.println("Enter Marks: ");
+        marks = sc.nextDouble();
+        // Constructor and class name always to be same and here no parameters are present for Default Constructor Student parameters are present only for Parameterized Constructors
+        // Constructor for initializing all instance variables
+        // name = "arka"; roll=21; marks=98;
+        // Whenever a new object is created in the Main method from a class immediately the default constructor is called
+    }
+    void display(){
+        System.out.println("The Name of the Student is " + name);
+        System.out.println("The Roll Number of the Student is " + roll);
+        System.out.println("The marks of the Student is " + marks);
+    }
+    
+}
+public class OOPS1{
+    public static void main(String[] args)
+    {
+        Student s1 = new Student();
+        s1.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+68) Create a parameterized constructor.
+
+
+class Employee {
+    int id;
+    String name;
+    double salary;
+    String dept;
+    // Parameterized Constructor with 4 Parameters
+    Employee(int id, String name, double salary, String dept){
+        this.id = id; //this.id is instance variable and id is the constructor parameter
+        this.name = name;
+        this.salary = salary;
+        this.dept = dept;
+    }
+    void display(){
+        System.out.println("The Employee ID: " + id);
+        System.out.println("The Name of the Employee is " + name);
+        System.out.println("The Salary of the Employee is " + salary);
+        System.out.println("The Department of the Employee is " + dept);
+        System.out.println(" ");
+    }
+
+}
+public class OOPS2{
+    public static void main(String[] args) {
+        Employee e1 = new Employee(123, "ARKA PRAVA DE", 30000, "CSE");
+        e1.display();
+        Employee e2 = new Employee(124, "ASHUTOSH DUBEY", 45000, "IT");
+        e2.display();
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+69) Demonstrate constructor overloading.
+
+//CONSTRUCTOR OVERLOADING MEANS MULTIPLE CONSTRUCTORS WITHIN A SAME CLASS WITH SAME NAME BUT WITH DIFFERENT PARAMETERS
+class Employee{
+    String name;
+    int id;
+    double salary;
+
+    // Default or No Args Constructor with No parameters
+    Employee(){
+        name = "ARKA PRAVA DE";
+        id = 121;
+        salary = 30000;
+    }
+    // 1st Parameterized Constructor
+    Employee(int id, String name){
+        this.id = id;
+        this.name = name;
+    }
+    // 2nd Parameterized Constructor
+    Employee(String name, int id, double salary)
+    {
+        this.name = name;
+        this.id = id;
+        this.salary = salary;
+    }
+    // 3rd Parameterized Constructor
+    Employee(int id)
+    {
+        this.id = id;
+    }
+    // 4th Parameterized Constructor
+    Employee(int id, double salary, String name)
+    {
+        this.id = id;
+        this.salary = salary;
+        this.name = name;        
+        //this.id, this.salary, this.name all are instance variables of the object 
+        // id, salary and name on RHS are the values recieved through the constructor parameters
+    }
+    // 5th Parameterized Constructor
+    Employee(String name)
+    {
+        this.name = name;
+    }
+    // 6th Parameterized Constructor
+    Employee(double salary)
+    {
+        this.salary = salary;
+    }
+    void display()
+    {
+        System.out.println("The Name of the Employee is " + name);
+        System.out.println("The ID of the Employee is " + id);
+        System.out.println("The Salary of the Employee is " + salary);
+        System.out.println(" ");
+    }
+}
+public class OOPS3{
+    public static void main(String[] args)
+    {
+        Employee e1 = new Employee();
+        e1.display();
+        Employee e2 = new Employee(122);
+        e2.display();
+        Employee e3 = new Employee("SUMIT DATTA");
+        e3.display();
+        Employee e4 = new Employee("ASHUTOSH", 123, 45000);
+        e4.display();
+        Employee e5 = new Employee("SUMIT DATTA", 122, 35000);
+        e5.display();
+        Employee e6 = new Employee("ASHUTOSH DUBEY", 123, 45000);
+        e6.display();
+
+        Employee e7 = new Employee();
+        e7.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+70) Use this to distinguish instance variables from parameters.
+
+class Student {
+    String name;
+    int roll;
+    double marks;
+    // Parameterized Constructor
+    Student(String name, int roll, double marks) //name,roll,marks are parameters
+    {
+        this.name = name;
+        this.roll = roll;
+        this.marks = marks;
+        // this.name, this.roll, this.marks are all instance variables of the current object
+        // RHS name,roll,marks are values passed through constructor parameters
+    }
+    void display(){
+        System.out.println("The Name of the Student is " + name);
+        System.out.println("The Roll Number of the Student is " + roll);
+        System.out.println("The Marks of the Student is " + marks);
+        System.out.println(" ");
+    }
+}
+public class OOPS4{
+    public static void main(String[] args) {
+        Student s1 = new Student("ARKA PRAVA DE", 21, 80);
+        s1.display();
+        Student s2 = new Student("SUMIT DATTA", 22, 81);
+        s2.display();
+        Student s3 = new Student("ASHUTOSH DUBEY", 23, 82);
+        s3.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+ Inheritance
+71) Create a parent Animal class and a child Dog class.
+
+//INHERITANCE PARENT CLASS Animal and CHILD CLASS Dog inheriting the properties of Animal class
+//Dog child class is inheriting the instance variables of the parent Animal class using extends 
+class Animal{
+    String name;
+    int age;
+    String colour;
+    
+    void eat(){
+       System.out.println("Animal is Eating "); 
+       System.out.println(" ");
+    }
+    void sleep(){
+        System.out.println("Animal is Sleeping ");
+        System.out.println(" ");
+    }
+}
+class Dog extends Animal{
+    String breed;
+    void bark(){
+        System.out.println("Dog is Barking ");
+        System.out.println(" ");
+    }
+  
+    void display(){
+        System.out.println("The Name of the Dog is " + name);
+        System.out.println("The Age of the Dog is " + age);
+        System.out.println("The Colour of the Dog is " + colour);
+        System.out.println("The Breed of the Dog is " + breed);
+        System.out.println(" ");
+    }
+}
+  class Bird extends Animal{
+        String gender;
+        void singing(){
+            System.out.println("Bird is Singing Song ");
+            System.out.println(" ");
+        }
+        void display(){
+            System.out.println("The Name of the Bird is " + name);
+            System.out.println("The Age of the Bird is " + age);
+            System.out.println("The Colour of the Bird is " + colour);
+            System.out.println("The Gender of the Bird is " + gender); 
+            System.out.println(" ");
+        }
+    }
+public class OOPS1{
+    public static void main(String[] args)
+    {
+    Dog d1 = new Dog();
+    d1.name = "Tommy";
+    d1.age = 13;
+    d1.colour = "black";
+    d1.breed = "Pomerian";
+    d1.eat();
+    d1.sleep();
+    d1.bark();
+    d1.display();
+    Bird b1 = new Bird();
+    b1.name = "Sam";
+    b1.age = 4;
+    b1.colour = "green";
+    b1.gender = "Male";
+    b1.eat();
+    b1.sleep();
+    b1.singing();
+    b1.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+72) Demonstrate single inheritance.
+
+//Single inheritance is an object-oriented programming concept where one subclass (child) inherits properties and behaviors from a single superclass (parent), forming an "is-a" relationship
+class Vehicle{
+    String brand;
+    String model;
+    int year;
+    void start()
+    {
+        System.out.println("Vehicle is Starting...");
+        System.out.println(" ");
+    }
+    void stop()
+    {
+        System.out.println("Vehicle is Stopping...");
+        System.out.println(" ");
+    }
+}
+class Car extends Vehicle{
+    String fuel_Type;
+    void drive(){
+        System.out.println("Car is driving");
+        System.out.println(" ");
+    }
+    void display() {
+        System.out.println("The Brand of the Car is " + brand);
+        System.out.println("The Model of the Car is " + model);
+        System.out.println("The Year of the Car is " + year);
+        System.out.println("Fuel Type of the Car is " + fuel_Type);
+        System.out.println(" ");
+    }
+}
+public class OOPS2{
+    public static void main(String[] args)
+    {
+        Car c1 = new Car();
+        c1.brand = "Maruti";
+        c1.model ="MX500";
+        c1.year = 2026;
+        c1.fuel_Type = "Petrol";
+        c1.display();
+        c1.start();
+        c1.stop();
+        c1.drive();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+73) Demonstrate multilevel inheritance.
+
+/*Objective: Create three classes — Animal, Dog, and Puppy — to demonstrate multilevel inheritance in Java.
+
+Multilevel inheritance means a class inherits from another child class, forming a chain of inheritance.
+
+For example:
+- Dog inherits from Animal.
+- Puppy inherits from Dog.
+- Therefore, Puppy can access the accessible members inherited from both Dog and Animal */
+class Animal{
+String name;
+int age;
+void eat(){
+    System.out.println("Animal is Eating...");
+    System.out.println(" ");
+}
+}
+
+class Dog extends Animal{
+String breed;
+void bark()
+{
+    System.out.println("The Dog is Barking...");
+    System.out.println(" ");
+}
+}
+
+class Puppy extends Dog{
+String colour;
+double weight;
+void play(){
+    System.out.println("Puppy is Playing...");
+    System.out.println(" ");
+}
+void display() {
+    System.out.println("The Name of the Puppy is " + name);
+    System.out.println("The Age of the Puppy is " + age);
+    System.out.println("The Breed of the Puppy is " + breed);
+    System.out.println("The Colour of the Puppy is " + colour);
+    System.out.println("The Weight of the Puppy is " + weight + "g");
+    System.out.println(" ");
+}
+}
+public class OOPS3{
+    public static void main(String[] args)
+    {
+    Puppy p1 = new Puppy();
+    p1.name = "Tommy";
+    p1.age = 5;
+    p1.breed = "Labradour";
+    p1.colour = "white";
+    p1.weight = 1200;
+    p1.display();
+    p1.play();
+    p1.eat();
+    p1.bark();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+74) Use super to call a parent constructor.
+
+class Person{ //Parent Class----Person
+    String name;
+    int age;
+
+    //Parameterized Constructor of Parent Class
+    Person(String name, int age){
+        this.name = name;
+        this.age = age;
+    }
+}
+class Employee extends Person { //Child class---Employee
+int employeeId;
+double salary;
+
+//Parameterized Constructor of Child Class
+Employee(String name, int age, int employeeId, double salary){
+    super(name, age); //Calls immediate Parent class constructor and passes values to parent class variables inside child class constructor.
+    //super keyword calls the parameterized constructor of the parent class Person and passes the name and age values to it.
+    this.employeeId = employeeId;
+    this.salary = salary;
+    // Initializing the Child class variables using this keyword.
+}
+void display(){
+    System.out.println("The Name of the Employee is " + name);
+    System.out.println("The Age of the Employee is " + age);
+    System.out.println("The Employee ID is: " + employeeId);
+    System.out.println("The Salary of the Employee is " + salary);
+    System.out.println(" ");
+}
+}
+public class OOPS4{
+    public static void main(String[] args)
+    {
+    Employee e1 = new Employee("ARKA PRAVA DE", 24, 1234, 45000);
+    e1.display();
+    Employee e2 = new Employee("SUMIT DATTA", 23, 12345, 40000);
+    e2.display();
+    }
+}
+/* this() Calls another constructor in the same class
+super()	Calls a constructor in the immediate parent class
+this.variable	Refers to the current object's instance variable
+super.variable	Refers to an accessible parent-class variable */
+-----------------------------------------------------------------------------------------------------------
+
+75) Override a parent method in a child class.
+
+/*Method overriding occurs when a child class provides its own implementation of a method that is already defined in its parent class. */
+
+class Animal{
+    void sound(){ //Parent method----Original method defined in the parent class
+        System.out.println("Animal makes a sound");
+        System.out.println(" ");
+    }
+}
+class Dog extends Animal {
+     //Overriding the Parent class Method means redefining the parent class method and executes the new child class method
+    @Override 
+     void sound(){ // Child method---New implementation provided by the child class
+        System.out.println("Dog Barks");
+        System.out.println(" ");
+    }
+}
+class Parent {
+void GoodMorning(){
+    System.out.println("Good Morning!");
+}
+}
+class Child extends Parent{
+@Override 
+void GoodMorning(){
+    System.out.println("Good Night Parent Class Method Modified!");
+}
+}
+public class OOPS5{
+    public static void main(String[] args)
+    {
+    Dog d1 = new Dog();
+    d1.sound();
+    //Method overriding---Child class redefines an inherited method so it calls sound method of child class rather than parent class
+    Child c1 = new Child();
+    c1.GoodMorning();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Polymorphism
+76) Demonstrate method overloading.
+
+//Method overloading occurs when a class contains multiple methods with the same method name but different parameter lists.
+//Method Overloading, which is an example of compile-time polymorphism (static polymorphism) in Java.
+class Calculator
+{
+    //Method OverLoading means multiple methods with same name but different Parameters be it different order,type or number of parameters
+    void add(int num1, int num2){
+        int result = num1+num2;
+        System.out.println("The Sum of 2 Integers is " + result);
+
+    }
+    void add(int num1, int num2, int num3)
+    {
+        int result = num1+num2+num3;
+        System.out.println("The Sum of 3 Integers is " + result);
+    }
+    void add(double num1, int num2)
+    {
+        double result = num1+num2;
+        System.out.println("The sum of one double and one integer is " + result);
+    }
+    void add(int num1, double num2)
+    {
+        double result = num1+num2;
+        System.out.println("The Sum of one integer and one double is " + result);
+    }
+    void add(double num1, double num2)
+    {
+        double result = num1+num2;
+        System.out.println("The Sum of two double numbers is " + result);
+    }
+    
+}
+public class OOPS1{
+    public static void main(String[] args)
+    {
+    Calculator c1 = new Calculator();
+    c1.add(100, 100);
+    c1.add(100.5, 100.5);
+    c1.add(100, 100, 100);
+    c1.add(100.5, 102);
+    c1.add(101, 100.5);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+77) Demonstrate method overriding.
+
+/*Method overriding is an example of runtime polymorphism (dynamic polymorphism).
+Method overriding occurs when a child class provides its own implementation of a method that is already defined in its parent class.
+In simple words, the child class changes the inherited method's behaviour. */
+class Animal{ //Animal--->Parent Class
+    void sound(){
+        System.out.println("Animal is making sound");
+    }
+    void GoodMorning(){
+        System.out.println("Parent Method not overridden or Modified");
+    }
+}
+class Dog extends Animal{ //Dog--->Child Class
+    @Override //Overriding the Parent class Method or Reimplementing the inherited Parent class Method and executing the newly implemented Child class method
+    void sound(){
+        System.out.println("The Dog is Barking");
+    }
+    @Override 
+    void GoodMorning(){
+        System.out.println("Inherited Parent Method changed or we can say overridden and reimplementing the new child class method");
+    }
+}
+public class OOPS2{
+    public static void main(String[] args) {
+        Dog d1 = new Dog();
+        d1.sound();
+        d1.GoodMorning();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+78) Create a parent reference pointing to a child object.
+
+// Create a parent reference pointing to a child object
+// ParentClass reference = new ChildClass();--------->Syntax
+// Animal a1 = new Dog(); -------->a1 reference variable Animal parent Dog child class
+class Animal{
+    void sound(){
+        System.out.println("Animal makes a sound");
+    }
+}
+class Dog extends Animal{
+    @Override //Run time polymorphism or we can say method overriding
+    void sound(){
+        System.out.println("Dog Barks!");
+    }
+}
+public class OOPS3{
+    public static void main(String[] args)
+    {
+    Animal a1 = new Dog(); //parent reference pointing to a child object
+    a1.sound();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+79) Demonstrate runtime polymorphism with Animal , Dog and Cat.
+
+//Demonstrate runtime polymorphism with Animal, Dog and Cat 
+class Animal{
+    void sound(){
+        System.out.println("Animal makes a sound");
+    }
+}
+class Dog extends Animal {
+    @Override 
+    void sound(){
+        System.out.println("Dog Barks!");
+    }
+}
+class Cat extends Animal {
+    @Override 
+    void sound(){
+        System.out.println("Cat Meows!");
+    }
+}
+public class OOPS4{
+    public static void main(String[] args) {
+        Animal a1 = new Dog(); // Parent reference pointing towards Child object
+        a1.sound();
+        Animal a2 = new Cat(); // Parent reference pointing towards Child object
+        a2.sound();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Abstraction and interfaces
+80) Create an abstract Shape class.
+
+//Create an abstract Shape class.
+abstract class Shape{
+    abstract void calculateArea();
+}
+class Circle extends Shape {
+    double radius;
+    @Override 
+    void calculateArea(){
+   double Area = 3.14*radius*radius;
+    System.out.println("The Area of the Circle is " + Area);
+    }
+}
+class Rectangle extends Shape {
+    double length, breadth;
+    @Override 
+    void calculateArea(){
+    double Area = length*breadth;
+    System.out.println("The Area of the Rectangle is " + Area);
+    }
+}
+class OOPS1{
+    public static void main(String[] args)
+    {
+    Circle c1 = new Circle();
+    Rectangle r1 = new Rectangle();
+    c1.radius = 10;
+    r1.length = 10;
+    r1.breadth = 10;
+    c1.calculateArea();
+    r1.calculateArea();
+    
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+81)  Implement area calculation for Circle and Rectangle 
+
+// Implement area calculation for Circle and Rectangle 
+abstract class Shape{ //An abstract class is a class declared using the abstract keyword that cannot be instantiated directly (you cannot create its object).
+    abstract void calculateArea(); //An abstract method is a method that is declared without a method body (without implementation).
+
+}
+class Circle extends Shape{
+    double radius;
+    @Override 
+    void calculateArea(){
+        double Area = 3.14*radius*radius;
+        System.out.println("The Area of the Circle is " + Area);
+    }
+}
+class Rectangle extends Shape{
+    double length, breadth;
+    @Override 
+    void calculateArea(){
+        double Area = length*breadth;
+        System.out.println("The Area of the Rectangle is " + Area);
+    }
+}
+public class OOPS2{
+    public static void main(String[] args)
+    {
+    Circle c1 = new Circle();
+    c1.radius = 10;
+    Rectangle r1 = new Rectangle();
+    r1.length = 10;
+    r1.breadth = 20;
+    c1.calculateArea();
+    r1.calculateArea();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+82) Create a Payment interface. Implement it using CashPayment and UPIPayment.
+
+//Create a Payment interface.
+//Important: Interface methods declared without a body are implicitly public abstract. Therefore, when implementing them in a class, you must declare them public
+interface Payment{
+    void pay();
+    void paymentDetails();
+}
+class UPIPayment implements Payment {
+    @Override 
+    public void pay(){
+        System.out.println("Payment Successful through UPI");
+    }
+    @Override 
+    public void paymentDetails(){
+        System.out.println("Payment Mode: UPI");
+    }
+}
+class CashPayment implements Payment{
+    @Override 
+    public void pay(){
+        System.out.println("Payment Successful through Cash");
+    }
+    @Override 
+    public void paymentDetails(){
+        System.out.println("Payment Mode: Cash");
+    }
+}
+class CardPayment implements Payment{
+    @Override
+   public void pay(){
+        System.out.println("Payment Successful through Card");
+    }
+    @Override 
+   public void paymentDetails(){
+        System.out.println("Payment Mode: Debit/Credit Card");
+    }
+}
+public class OOPS3{
+    public static void main(String[] args) {
+        UPIPayment p1 = new UPIPayment();
+        CardPayment p2 = new CardPayment();
+        CashPayment p3 = new CashPayment();
+        p1.pay();
+        p1.paymentDetails();
+        p2.pay();
+        p2.paymentDetails();
+        p3.pay();
+        p3.paymentDetails();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Encapsulation and access modifiers
+83) Create private fields with getters and setters.
+
+//Definition: Encapsulation is the process of wrapping data (variables) and methods into a single unit (class) and restricting direct access to the data.
+// Create private fields with getters and setters.
+//setter methods to assign values.
+// getter methods to retrieve those values.
+class Employee{
+    private String name;
+    private int employeeId;
+    private double salary;
+    public String getName(){ //GETTER METHODS
+        return name;
+    }
+    public int getEmployeeId(){
+        return employeeId;
+    }
+    public double getSalary(){
+        return salary;
+    }
+    // SETTER METHODS
+    public void setName(String name){
+        this.name = name;
+    }
+    public void setEmployeeId(int employeeId){
+        this.employeeId = employeeId;
+    }
+    public void setSalary(double salary){
+        if(salary>=0)
+        {
+        this.salary = salary;
+        }
+        else {
+            System.out.println("Invalid Salary");
+        }
+    }
+}
+public class OOPS1{
+    public static void main(String[] args)
+    {
+        Employee e1 = new Employee();
+        e1.setName("ARKA PRAVA DE");
+        e1.setEmployeeId(1234);
+        e1.setSalary(40000);
+        String name;
+        int employeeId;
+        double salary;
+        name = e1.getName();
+        employeeId = e1.getEmployeeId();
+        salary = e1.getSalary();
+        System.out.println("The Name of the Employee is " + name);
+        System.out.println("The EmployeeID of the Employee is " + employeeId);
+        System.out.println("The Salary of the Employee is " + salary);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+84) Validate a bank account's withdrawal amount.
+
+//Validate a bank account's withdrawal amount.
+class BankAccount{
+    private double balance;
+    public void setBalance(double balance){
+        this.balance = balance;
+    }
+    public void withdraw(double amount){
+        if(amount>0 && amount<=balance)
+        {
+            balance = balance - amount;
+            System.out.println("Withdrawal Successful");
+        }
+        else if(amount>balance)
+        {
+        System.out.println("Insufficient Balance");
+        }
+        else if(amount<=0)
+        {
+            System.out.println("Invalid Withdrawal Amount");
+        }
+    }
+    public double getBalance(){
+        return balance;
+    }
+}
+public class OOPS2{
+    public static void main(String[] args) {
+        BankAccount b1 = new BankAccount();
+        b1.setBalance(40000);
+        b1.withdraw(30000);
+       double balance = b1.getBalance();
+       System.out.println("The Balance is " +balance);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+85) Practice public, private, protected and default access.
+
+class Person{
+    public String name; //public
+    private int age; //private
+    String city; //Default
+    protected double salary; //protected
+    void displayDetails(){
+        System.out.println("The Name of the Person is " + name);
+        System.out.println("The Age of the Person is " + age);
+        System.out.println("The City of the Person is " + city);
+        System.out.println("The Salary of the Person is " + salary);
+    }
+    public void setAge(int age){ //To access a private variable, you need a public method such as a setter:
+        this.age = age;
+    }
+}
+public class OOPS3{
+    public static void main(String[] args)
+    {
+    Person p1 = new Person();
+    p1.name = "ARKA PRAVA DE";
+    p1.setAge(24); //To access a private variable, you need a public method such as a setter:
+    // p1.age(24); invalid coz its a private variable accessible within a class
+    p1.city = "Kolkata";
+    p1.salary = 30000;
+    p1.displayDetails();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Static, final and other core concepts
+86) Count objects using a static variable.
+
+//Count objects using a static variable
+class Student{
+    static int count = 0;
+    Student(){ //Each time new object is created constructor executes
+        count++;
+    }
+}
+public class OOPS1{
+    public static void main(String[] args)
+    {
+    Student s1 = new Student();
+    Student s2 = new Student();
+    Student s3 = new Student();
+    System.out.println("The number of Student Objects is " + Student.count);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+87) Create a static utility method.
+
+//Create a static utility method.
+class Calculator{
+    static double add(int a, int b){
+        return a+b;
+    }
+    static double multiply(int a, int b){
+        return a*b;
+    }
+}
+public class OOPS2{
+    public static void main(String[] args)
+    {
+    //Static methods can be directly called using the class name without creating any object of the class
+   double result1 = Calculator.add(20, 30);
+   double result2 = Calculator.multiply(10, 30);
+   System.out.println("The sum of two numbers is " +result1);
+   System.out.println("The product of two numbers is " +result2);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+88) Declare constants using static final.
+
+// Declare constants using static final
+// static → The variable belongs to the class and is shared.
+// final → The variable can be assigned only once; its value cannot be reassigned.
+class Circle{
+    static final double PI = 3.14159;
+    double radius;
+    Circle(double radius){
+        this.radius = radius;
+    }
+    double calculateArea(){
+        return PI*radius*radius;
+    }
+}
+public class OOPS3{
+    public static void main(String[] args)
+    {
+      //  Circle.PI = 5; WRONG BECAUSE FINAL VARIABLES CANNOT BE MODIFIED
+        Circle c1 = new Circle(10);
+        Circle c2 = new Circle(1);
+        System.out.println("The Area of Circle 1 is " +c1.calculateArea());
+        System.out.println("The Area of Circle 2 is " +c2.calculateArea());
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+89) Demonstrate a final method and final class.
+
+//Demonstrate a final method and final class.
+//A method declared with the final keyword cannot be overridden by its child class.
+//A class declared with the final keyword cannot be inherited by another class.
+/* 
+class Vehicle{
+    final void displayBrand(){
+        System.out.println("The Brand is Indian");
+    }
+}
+
+class Car extends Vehicle{
+    @Override 
+    void displayBrand(){
+        System.out.println("Brand is Maruti");
+    }
+}
+public class OOPS4{
+    public static void main(String[] args)
+    {
+     Car c1 = new Car();
+     c1.displayBrand();
+    }
+}
+    */ 
+   //WILL GIVE COMPILATION ERROR BECAUSE FINAL METHODS CAN'T BE OVERRIDDEN
+   /* 
+   final class Bank{
+
+   }
+   class SBI extends Bank{
+
+   }
+   public class OOPS4 {
+    public static void main(String[] args)
+    {
+
+    }
+   }
+    */
+-----------------------------------------------------------------------------------------------------------
+
+90) Understand the use of the main() method.
+
+//Understand the use of the main() method
+public class OOPS5{
+    public static void main(String[] args)
+    {
+/*
+public------>JVM can access the method from outside the class.
+static------>JVM can call the method without creating an object.
+void-------->The method does not return any value.
+main--------->The method name recognized as the program entry point.
+String[] args--->Accepts command-line arguments as an array of strings.
+*/
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Phase 4: Core Java concepts
+Exception handling
+91) Handle division by zero using try-catch.
+
+public class Division{
+    public static void main(String[] args)
+    {
+     int a,b;
+     a=10;
+     b=0;
+     int result;
+     try{
+        result = a/b;
+        System.out.println("The Result is " + result);
+     }   
+     catch(ArithmeticException e)
+     {
+        System.out.println("The Division is invalid because a cannot be divided by 0");
+     }
+     System.out.println("Program Completed!");
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+92) Demonstrate finally.
+
+public class Finally{
+    public static void main(String[] args) {
+        int a,b;
+        a=10;
+        b=0;
+        int result;
+        try {
+            result = a/b;
+            System.out.println("The Division results in " + result);
+        } catch (ArithmeticException e) {
+            System.out.println("The division is invalid because it cannot be divided by 0");
+        }
+        finally {
+            System.out.println("Finally Block Executed!");
+        }
+        System.out.println("The Program Execution Completed");
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+93) Handle invalid user input.
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+public class Input{
+    public static void main(String[] args)
+    {
+    Scanner sc = new Scanner(System.in);
+    int number;
+    try {
+        System.out.println("Enter an integer");
+       number =sc.nextInt();
+       System.out.println("The Number Entered is " + number);
+    } catch (InputMismatchException e) {
+        System.out.println("Invalid Input so please enter an Integer value");
+    }
+    sc.close();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+94) Create a custom exception for insufficient bank balance.
+
+class InsufficientBalanceException extends Exception{
+
+    InsufficientBalanceException(String message) {
+    super(message);
+    }
+    
+}
+class BankAccount{
+    double balance = 10000;
+    void withdraw(double amount) throws InsufficientBalanceException {
+    if(amount>balance)
+    {
+        throw new InsufficientBalanceException("Insufficient Bank Balance");
+    }
+    else {
+        balance = balance - amount;
+        System.out.println("Withdrawal of Money is Successful");
+        System.out.println("Available Current Balance is " + balance);
+    }
+    }
+}
+public class CustomException{
+    public static void main(String[] args) {
+        BankAccount b1 = new BankAccount();
+        try {
+            b1.withdraw(19000);
+        } catch (InsufficientBalanceException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Collections Framework
+95) Store and print names using ArrayList.
+
+import java.util.ArrayList;
+import java.util.Scanner;
+public class Prob1{
+    public static void main(String[] args)
+    {
+    Scanner sc = new Scanner(System.in);
+    int size;
+    ArrayList<String>names = new ArrayList<>();
+    names.add("Arka");
+    names.add("Ashutosh");
+    System.out.println("Enter How many names you want to store: ");
+    size = sc.nextInt();
+    sc.nextLine();
+    for(int j=0; j<size; j++)
+    {
+      System.out.println("Enter String Name: ");
+       String name = sc.nextLine();
+        System.out.println("");
+        names.add(name);
+    }
+    System.out.println("The Names in the ArrayList are: ");
+    for(int i=0; i<names.size();i++)
+    {
+    System.out.println(names.get(i));
+    }
+sc.close();    
+}
+}
+-----------------------------------------------------------------------------------------------------------
+
+96) Add, remove and search elements in a list.
+
+import java.util.ArrayList;
+import java.util.Scanner;
+public class Prob2{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+       ArrayList<String> names = new ArrayList<>();
+       names.add("Amit");
+       names.add("Arka");
+       names.add("Sumit");
+       names.add("Arka");
+       System.out.println(names);
+       names.add(0, "Arka");
+       System.out.println(names);
+       names.remove(1);
+       System.out.println(names);
+       names.remove("Arka");
+       System.out.println(names);
+       System.out.println("Enter the name you want to search in the ArrayList: ");
+       String name = sc.nextLine();
+       if(names.contains(name))
+       {
+        System.out.println("Name Exists in the ArrayList");
+       }
+       else {
+        System.out.println("Name not Found");
+       }
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+97) Remove duplicate integers using HashSet.
+
+import java.util.HashSet;
+public class Prob3{
+    public static void main(String[] args) {
+        HashSet<Integer>numbers = new HashSet<>();
+        numbers.add(10);
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(45);
+        numbers.add(30);
+        numbers.add(10);
+        numbers.add(15);
+        System.out.println(numbers); //Unique elements in set
+       
+    }
+}
+
+ANOTHER PROCESS
+
+//Removed Duplicates using Hashset
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Scanner;
+public class Prob3_1{
+    public static void main(String[] args) {
+        ArrayList<Integer>numbers = new ArrayList<>();
+        HashSet<Integer>unumbers = new HashSet<>();
+        Scanner sc = new Scanner(System.in);
+        int size;
+        System.out.println("Enter the size of the ArrayList: ");
+        size = sc.nextInt();
+        for(int i=0; i<size; i++)
+        {
+            System.out.println("Enter Element to be Added: ");
+            int number = sc.nextInt();
+            numbers.add(number);
+        }
+        System.out.print("Original Array List: ");
+        System.out.print(numbers);
+        System.out.println("");
+        for(int j=0; j<numbers.size(); j++)
+        {
+            unumbers.add(numbers.get(j));
+        }
+        System.out.println("After Removing Duplicates from Array List using Hashset:");
+        System.out.print(unumbers);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+98) Count word frequencies using HashMap
+
+import java.util.HashMap;
+import java.util.Scanner;
+public class Prob4{
+    public static void main(String[] args) {
+        HashMap<String,Integer> wordCount = new HashMap<>();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter any Sentence: ");
+        String sentence = sc.nextLine();
+        String[] words = sentence.split("\\s+");
+        for(String word: words)
+        {
+            if(wordCount.containsKey(word))
+            {
+                wordCount.put(word, wordCount.get(word)+1);
+            }
+            else 
+            {
+                wordCount.put(word, 1);
+            }
+        }
+        System.out.println(wordCount);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+99) Sort a list of integers.
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+public class Prob5{
+    public static void main(String[] args)
+    {
+    ArrayList <Integer> numbers = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
+    System.out.println("Enter the size of the ArrayList: ");
+    int size = sc.nextInt();
+    for(int i=0; i<size; i++)
+    {
+        System.out.println("Enter Element: ");
+        int number = sc.nextInt();
+        numbers.add(number);
+    }
+    System.out.println("Array List Before Sorting: ");
+    System.out.print(numbers);
+    System.out.println("");
+    Collections.sort(numbers);
+    System.out.println("Array List after Sorting in Ascending Order: ");
+    System.out.print(numbers);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+100) Sort employees by salary using a comparator.
+
+import java.util.ArrayList;
+import java.util.Comparator;
+class Employee{
+    String name;
+    int salary;
+
+    Employee(String name, int salary) 
+    {
+        this.name = name;
+        this.salary = salary;
+    }
+    
+}
+public class Prob6{
+    public static void main(String[] args)
+    {
+    ArrayList<Employee> employees = new ArrayList<>();
+    employees.add(new Employee("ARKA PRAVA DE", 30000));
+    employees.add(new Employee("SUMIT DATTA", 40000));
+    employees.add(new Employee("ASHUTOSH DUBEY", 50000));
+    Comparator<Employee> salaryComparator = (e1, e2)->
+    Integer.compare(e1.salary, e2.salary);
+    employees.sort(salaryComparator);
+    for(Employee e: employees)
+    {
+        System.out.println(e.name + "-" + e.salary);
+    }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+101) Find the most frequent element in an array.
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+public class Prob7{
+    public static void main(String[] args)
+    {
+        HashMap<Integer, Integer> frequency = new HashMap<>();
+        Scanner sc = new Scanner(System.in);
+        int size;
+        System.out.println("Enter the size of the Array: ");
+        size = sc.nextInt();
+        int[] arr = new int[size]; 
+        System.out.println("Enter the Elements you want to add");
+        for(int i=0; i<size; i++) 
+        {
+            System.out.println("Enter Element: ");
+            arr[i] = sc.nextInt();
+        }
+       for(int num: arr)
+       {
+        if(frequency.containsKey(num))
+        {
+            frequency.put(num, frequency.get(num) + 1);
+        }
+        else {
+            frequency.put(num, 1);
+        }
+       }
+       int maxCount = 0;
+       int mostFrequent = arr[0];
+       for(Map.Entry<Integer, Integer> entry : frequency.entrySet())
+       {
+        if(entry.getValue()>maxCount)
+        {
+            maxCount = entry.getValue();
+            mostFrequent = entry.getKey();
+        }
+       }
+       System.out.println("The most frequent Element is " + mostFrequent);
+       System.out.println("The maximum count of the most frequent Element is " + maxCount);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Generics and wrapper classes
+102) Convert int to Integer and back.
+
+public class Prob1{
+    // int to INT (AUTO BOXING) , INT to int (UNBOXING)
+    public static void main(String[] args) {
+        int num1 = 100;
+        Integer obj1 = num1; //AUTO BOXING int primitive data type to Integer Wrapper class object
+        Integer obj2 = 200; //obj1 and obj2 are integer wrapper class objects and num1,num2 are primitive int
+        int num2 = obj2; // UN BOXING Integer Wrapper class object to int primitive data type
+        System.out.println("int value before auto boxing is " + num1);
+        System.out.println("After autoboxing from int to Integer wrapper class object the value of wrapper class object is " + obj1);
+        System.out.println("Integer wrapper class object value before unboxing is " + obj2);
+        System.out.println("Integer unboxing result to int is " + num2);
+        //Alternative Approach for Auto Boxing and UNBOXING
+        /*
+        Integer obj1 = Integer.valueOf(num1); ----> AUTO BOXING
+        int num2 = obj2.intValue(); --------> UN BOXING
+        */
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+103) Demonstrate autoboxing and unboxing.
+
+public class Prob2{
+    public static void main(String[] args) {
+        int num1, num2;
+        num1 = 100;
+        Integer obj1 = Integer.valueOf(num1);
+        //AUTO BOXING int----->Integer
+        Integer obj2 = 200;
+        num2 = obj2.intValue();
+        // UN BOXING Integer-------->int
+        System.out.println("The int value before auto boxing is " + num1);
+        System.out.println("The value of Integer Wrapper object after Auto Boxing is " + obj1);
+        System.out.println("The value of Integer object before unboxing is " + obj2);
+        System.out.println("The value of int data after unboxing the wrapper class object is " + num2);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+104) Create a generic class that stores a value.
+
+//Create a generic class that stores a value. T is type parameter which can represent Integer, String or Double
+class Box<T>{
+    T value;
+    Box(T value){
+        this.value = value;
+    }
+    void display(){
+        System.out.println(value);
+    }
+}
+public class Generic{
+    public static void main(String[] args) {
+        Box<Integer> obj1 = new Box<>(100);
+        Box<Double> obj2 = new Box<>(99.99);
+        Box<String> obj3 = new Box<>("Arka Prava De");
+        obj1.display();
+        obj2.display();
+        obj3.display();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+105) Write a generic method to print array elements.
+
+public class Prob4{
+    public static <T> void printArray(T[] arr)
+    {
+        for(T element: arr)
+        {
+            System.out.println(element);
+        }
+    }
+    public static void main(String[] args) {
+        Integer[] numbers = {10,20,30,40,50};
+        String[] names = {"Java", "Python", "C++"};
+        Double[] prices = {10.5, 20.5, 30.5};
+        printArray(numbers);
+        printArray(names);
+        printArray(prices);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Lambda expressions and Streams
+106) Sort a list using a lambda expression.
+
+import java.util.ArrayList;
+public class Prob1{
+    public static void main(String[] args) {
+        ArrayList<Integer> numbers = new ArrayList<>();
+        numbers.add(10);
+        numbers.add(40);
+        numbers.add(30);
+        numbers.add(20);
+        numbers.add(35);
+        numbers.add(45);
+        numbers.add(15);
+        numbers.add(50);
+        System.out.println("Before Sorting: " + numbers);
+        numbers.sort((a,b)->Integer.compare(a, b)); //-> is the lambda expression
+        System.out.println("List after Sorting: " + numbers);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+107) Filter even numbers from a list
+
+import java.util.ArrayList;
+public class Prob2{
+    public static void main(String[] args)
+    {
+    ArrayList <Integer> numbers = new ArrayList<>();
+    numbers.add(21);
+    numbers.add(15);
+    numbers.add(30);
+    numbers.add(4);
+    numbers.add(2);
+    numbers.add(50);
+    numbers.add(26);
+    numbers.add(13);
+    System.out.println("The ArrayList before Conversion to Stream is: " + numbers);
+    numbers.stream() // CONVERTING TO STREAM
+    .filter(n->n%2==0)
+    .forEach(n->System.out.println(n));
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+108) Square every number using map().
+
+import java.util.ArrayList;
+import java.util.Scanner;
+public class Prob3{
+    public static void main(String[] args) {
+        ArrayList <Integer> numbers = new ArrayList<>();
+        int size;
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter How many numbers you want to add in the list: ");
+        size = sc.nextInt();
+        for(int i=0; i<size; i++)
+        {
+            System.out.println("Enter Element: ");
+            int num = sc.nextInt();
+            numbers.add(num);
+        }
+        System.out.println("The List is: " + numbers);
+        //STREAM PIPELINE
+        numbers.stream()
+        .map(n->n*n)
+        .forEach(n->System.out.println("Square of the number is: " + n));
+
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+109) Calculate the sum using reduce()
+
+import java.util.ArrayList;
+import java.util.Scanner;
+public class Prob4{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int size;
+        ArrayList <Integer> numbers = new ArrayList<>();
+        System.out.println("Enter How many numbers you want in the List: ");
+        size = sc.nextInt();
+        for(int i=0; i<size; i++)
+        {
+            System.out.println("Enter Element: ");
+            int num = sc.nextInt();
+            numbers.add(num);
+        }
+        System.out.println("The List is: " + numbers);
+
+        int sum = numbers.stream()
+        .reduce(0,(a,b)->a+b);
+    System.out.println("The Sum of All the Elements present in the List is " + sum);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+110) Find duplicate elements using streams.
+
+import java.util.ArrayList;
+import java.util.Scanner;
+public class Prob5{
+    public static void main(String[] args) {
+        ArrayList<Integer> numbers = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+        int size;
+        System.out.println("Enter the size of the List: ");
+        size = sc.nextInt();
+        for(int i=0; i<size; i++)
+        {
+            System.out.println("Enter Element: ");
+            int num = sc.nextInt();
+            numbers.add(num);
+        }
+        System.out.println("The List is: " + numbers);
+        // STREAM PIPELINE TO PRINT DUPLICATES
+        numbers.stream()
+        .filter(n->numbers.stream().filter(x->x.equals(n)).count()>1)
+        .distinct()
+        .forEach(n->System.out.println("The Duplicate Element is " + n));
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+111) Group employees by department.
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+class Employee {
+    int id;
+    String name;
+    String department;
+}
+public class Prob6{
+    public static void main(String[] args) {
+        ArrayList<Employee> employees = new ArrayList<>();
+        Employee e1 = new Employee();
+        e1.id = 123;
+        e1.name = "ARKA PRAVA DE";
+        e1.department = "IT";
+        Employee e2 = new Employee();
+        e2.id = 124;
+        e2.name = "ASHUTOSH DUBEY";
+        e2.department = "IT";
+        Employee e3 = new Employee();
+        e3.id = 150;
+        e3.name = "SUMIT DATTA";
+        e3.department = "HR";
+        Employee e4 = new Employee();
+        e4.id = 190;
+        e4.name = "KSHITIJ KUMAR";
+        e4.department = "FINANCE";
+        Employee e5 = new Employee();
+        e5.id = 212;
+        e5.name = "MILAPAN DEY";
+        e5.department = "MARKETTING";
+        // now adding all objects to the employee array list
+        employees.add(e1);
+        employees.add(e2);
+        employees.add(e3);
+        employees.add(e4);
+        employees.add(e5);
+        //
+        Map<String, List<Employee>>groupedEmployees =
+        employees.stream()
+        .collect(Collectors.groupingBy(e->e.department));
+        // LOOPS OUTER LOOP FOR DEPARTMENT AND INNER LOOP FOR EMPLOYEES BELONG TO SAME DEPT
+        for(Map.Entry<String, List<Employee>> entry : groupedEmployees.entrySet())
+        {
+            System.out.println("Department: " + entry.getKey());
+
+            for(Employee e: entry.getValue())
+            {
+                System.out.println("Employee ID: " + e.id);
+                System.out.println("Employee Name: " + e.name);
+            }
+            System.out.println("");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+File handling and basic I/O
+112) Read input using Scanner.
+
+import java.util.Scanner;
+public class Prob1{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name;
+        int age;
+        double salary;
+        System.out.println("Enter the Name of the Person: ");
+        name = sc.nextLine();
+        System.out.println("Enter the Age of the Person: ");
+        age = sc.nextInt();
+        System.out.println("Enter the Salary of the Person:");
+        salary = sc.nextDouble();
+        //input taken using scanner
+        //NOW OUTPUT 
+        System.out.println("The Name of the Person is " + name);
+        System.out.println("The Age of the Person is " + age);
+        System.out.println("The Salary of the Person is " + salary);
+        sc.close();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+113) Read input using BufferedReader.
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+public class Prob2{
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(
+            new InputStreamReader(System.in)
+        );
+        String name = br.readLine();
+        int age = Integer.parseInt(br.readLine());
+        double salary = Double.parseDouble(br.readLine());
+    }
+}
+
+ANOTHER PROCESS
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+public class Prob2_2{
+    public static void main(String[] args)
+    {
+    BufferedReader br = new BufferedReader(
+        new InputStreamReader(System.in)
+    );
+    String name;
+    int age;
+    double salary;
+    try{
+        System.out.println("Enter the Name of the Person:");
+        name = br.readLine();
+        System.out.println("Enter the Age of the Person: ");
+        age = Integer.parseInt(br.readLine());
+        System.out.println("Enter the Salary of the Person: ");
+        salary = Double.parseDouble(br.readLine());
+    System.out.println("The Name of the Person is " + name);
+    System.out.println("The Age of the Person is " + age);
+    System.out.println("The Salary of the Person is " + salary);
+    }
+    catch(IOException e)
+    {
+        System.out.println("Input/Output Error Occured!!");
+    }
+    catch(NumberFormatException e)
+    {
+        System.out.println("Enter a valid number!!");
+    }
+    
+    }
+}
+
+ANOTHER PROCESS
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+public class Prob2_3{
+    public static void main(String[] args) throws IOException
+    {
+    BufferedReader br = new BufferedReader(
+        new InputStreamReader(System.in)
+    );
+    String name;
+    int age;
+    double salary;
+    System.out.println("Enter the Name of the Person: ");
+    name = br.readLine();
+    System.out.println("Enter the Age of the Person: ");
+    age = Integer.parseInt(br.readLine());
+    System.out.println("Enter the Salary of the Person: ");
+    salary = Double.parseDouble(br.readLine());
+    System.out.println("The Name of the Person is " + name);
+    System.out.println("The Age of the Person is " + age);
+    System.out.println("The Salary of the Person is " + salary);
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+114) Write text to a file.
+
+import java.io.FileWriter;
+import java.io.IOException;
+public class Prob3{
+    public static void main(String[] args)
+    {
+        try{
+    FileWriter fw = new FileWriter("student.txt");
+
+    fw.write("Name:ARKA PRAVA DE \n");
+    fw.write("Age: 24+ \n");
+    fw.write("Course Enrolled: Java \n");
+    fw.close();
+        }
+        catch(IOException e){
+            System.out.println("INPUT/OUTPUT ERROR OCCURED!");
+        }
+    }
+}
+
+ANOTHER PROCESS
+
+import java.io.FileWriter;
+import java.io.IOException;
+public class Prob3_2{
+    public static void main(String[] args) {
+        try {
+            FileWriter fw = new FileWriter("Arka.txt");
+            fw.write("NAME: ARKA PRAVA DE \n");
+            fw.write("AGE: 24 YEARS OLD \n");
+            fw.write("HOBBIES: CODING AND GAMING \n");
+            fw.write("MOBILE NUMBER: 8777469767 \n");
+            fw.close();
+        } catch (IOException e) {
+            System.out.println("INPUT/OUTPUT ERROR!!");
+        }
+    }
+}
+
+ANOTHER PROCESS
+
+import java.io.FileWriter;
+import java.io.IOException;
+public class Prob3_3{
+    public static void main(String[] args) {
+        try{
+        FileWriter fw = new FileWriter("Arka.txt", true); //means append to existing data of file ie true
+        fw.write("ARKA IS LEARNING JAVA \n");
+        fw.write("ARKA MADE PROJECTS USING REACT, MYSQL AND AWS \n");
+        fw.write("NEW DATA ADDED TO THE EXISTING FILE \n");
+        fw.close();
+        }
+        catch(IOException e){
+            System.out.println("INPUT/OUTPUT ERROR OCCURED!!");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+115) Read text from a file.
+
+import java.io.FileReader;
+import java.io.IOException;
+public class Prob4{
+    public static void main(String[] args) {
+        try {
+        FileReader fr = new FileReader("Arka.txt");
+        int ch;
+        while((ch=fr.read())!=-1)
+            {
+                System.out.print((char)ch);
+            }    
+        } catch (IOException e) {
+        System.out.println("Input/Output Error Occurred!!");
+        }
+    }
+}
+
+ANOTHER PROCESS 
+
+import java.io.FileReader;
+import java.io.IOException;
+public class Prob4_2{
+    public static void main(String[] args) {
+        try{
+            FileReader fr = new FileReader("student.txt");
+            int ch;
+            while((ch=fr.read())!=-1)
+            {
+                System.out.print((char)ch);
+            }
+        }
+        catch(IOException e)
+        {
+            System.out.println("INPUT/OUTPUT ERROR OCCURED!");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+116) Handle file-related exceptions.
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+public class Prob5{
+    public static void main(String[] args)
+    {
+    try {
+        File file = new File("Abcd.txt"); 
+        boolean result = file.createNewFile();
+        // Syntax for creating a new file
+        FileWriter fw = new FileWriter("Arka.txt",true);
+        fw.write("THIS IS A NEW FILE \n");
+        fw.write("THIS IS NEW FILE CREATED USING FILE WRITER \n");
+        fw.close();
+        // Syntax for file writing
+        FileReader fr = new FileReader("Arka.txt");
+        int ch;
+        System.out.println("CONTENTS OF THE FILE READ USING FILE READER---->");
+        while((ch=fr.read())!=-1)
+        {
+            System.out.print((char)ch);
+        }
+        fr.close();
+        //Syntax for file reading
+       
+    }
+     catch(FileNotFoundException e) //Sub class Exception of IO Exception so always first comes this then IO Exception
+    {
+        System.out.println("File Not Found or Unable to Open the File");
+    }
+
+    catch(IOException e) {
+        System.out.println("Input/Output Error Occurs!!");
+    }
+     catch (SecurityException e)
+    {
+        System.out.println("File access is denied due to security restrictions");
+    }
+     finally{
+            System.out.println("FILE OPERATION COMPLETED!!");
+        }
+    }
+}
+
+ANOTHER PROCESS
+
+//Write New Data to File Abcd.txt
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+public class Prob5_2{
+    public static void main(String[] args) {
+        try {
+        File file = new File("Arka2.txt");
+        boolean result = file.createNewFile();
+        //Syntax for creating new file
+        FileWriter fw2 = new FileWriter("Abcd.txt", true);    
+        fw2.write("DESCRIPTION: WELCOME TO MY FILE \n");
+        fw2.write("TIPS AND TRICKS: LEARN JAVA AND DSA AND IMPROVE PROBLEM SOLVING \n");
+        fw2.write("STUDENT NAME: ASHUTOSH DUBEY \n");
+        fw2.close();
+        //Syntax for File Writing
+        FileReader fr = new FileReader("Abcd.txt");
+        int ch;
+        while((ch=fr.read())!=-1)
+        {
+            System.out.print((char)ch);
+        }
+        fr.close();
+        FileReader fr2 = new FileReader("Arka4.txt");
+        int ch2;
+        while((ch2=fr2.read())!=-1)
+        {
+            System.out.print((char)ch2);
+        }
+        fr2.close();
+        }
+        catch(FileNotFoundException e)
+        {
+            System.out.println("File does not Exist!!");
+        }
+        catch (IOException e) {
+        System.out.println("Input/Output Error Occurred!!");
+        }
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+Multithreading
+117) Create a thread by extending Thread.
+
+//Create a thread by extending Thread
+class Task extends Thread{ //Task class Extending Thread class
+    @Override //run() method is being overridden
+    public void run(){
+        System.out.println("Thread is Running....");
+    }
+}
+public class Prob1{
+    public static void main(String[] args) {
+        Task t1 = new Task();
+        t1.start(); //Started Thread using start()
+    }
+}
+
+ANOTHER PROCESS
+
+class Td extends Thread{
+    @Override 
+    public void run()
+    {
+        System.out.println("Thread Started/Process Started....Arka is Learning Java");
+    }
+}
+class Task2 extends Thread{
+    @Override 
+    public void run()
+    {
+        System.out.println("Arka has solved more than 90 coding questions in Java");
+    }
+}
+public class Prob1_2{
+    public static void main(String[] args)
+    {
+    Td t1 = new Td();
+    t1.start();
+    Task2 t2 = new Task2();
+    t2.start();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+118) Create a thread using Runnable. 
+
+//Create a thread using Runnable.
+class Task3 implements Runnable {
+    @Override 
+    public void run(){
+        System.out.println("The Numbers from 1 to 5 are:-");
+        for(int i=1; i<=5; i++)
+        {
+            System.out.println(i);
+        }
+    }
+}
+public class Prob2{
+    public static void main(String[] args) {
+        Task3 t3 = new Task3();
+        Thread t1 = new Thread(t3); //t3 object passed to Thread class Constructor as a parameter
+        t1.start();
+    }
+}
+
+ANOTHER PROCESS
+
+class Task5 implements Runnable{
+    @Override 
+    public void run(){
+        System.out.println("The Numbers from 1 to 10:-");
+        for(int i=1; i<=10; i++)
+        {
+            System.out.println(i);
+        }
+    }
+}
+public class Prob2_2{
+    public static void main(String[] args) {
+        Task5 t5 = new Task5();
+        Thread t2 = new Thread(t5);
+        t2.start();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+119) Run two tasks concurrently.
+
+// Run two tasks concurrently means two threads using Runnable
+class Alphabets implements Runnable {
+    @Override 
+    public void run(){
+        System.out.println("The Alphabets from A to Z are:-");
+        for(char a='A'; a<='Z'; a++)
+        {
+        System.out.println(a);
+        }
+    }
+}
+class Numbers implements Runnable {
+    @Override 
+    public void run(){
+        System.out.println("The Numbers from 1 to 10 are:-");
+        for(int i=1; i<=10; i++)
+        {
+            System.out.println(i);
+        }
+    }
+}
+public class Prob3{
+    public static void main(String[] args) {
+        Alphabets a1 = new Alphabets();
+        Numbers n1 = new Numbers();
+        Thread t1 = new Thread(a1);
+        Thread t2 = new Thread(n1);
+        t1.start();
+        t2.start();
+        //TWO THREADS RUNNING CONCURRENTLY OR SIMULTANEOUSLY AT SAME TIME
+    }
+}
+
+ANOTHER PROCESS
+
+//Two threads using extend
+class Alphabets extends Thread {
+    @Override 
+    public void run(){
+        System.out.println("The Alphabets from A to Z are:-");
+        for(char a='A'; a<='Z'; a++)
+        {
+            System.out.println(a);
+        }
+    }
+}
+class Numbers extends Thread {
+    @Override 
+    public void run(){
+        System.out.println("The Numbers from 1 to 10 are:-");
+        for(int i=1; i<=10; i++)
+        {
+            System.out.println(i);
+        }
+    }
+}
+public class Prob3_2{
+    public static void main(String[] args) {
+        Alphabets a1 = new Alphabets();
+        Numbers n1 = new Numbers();
+        a1.start();
+        n1.start();
+    }
+}
+-----------------------------------------------------------------------------------------------------------
+
+120) Demonstrate synchronization with a shared counter.
+
+//Demonstrate synchronization with a shared counter.
+class Counter {
+    int count =0;
+    synchronized void increment(){
+        count++;
+    }
+    void display(){
+        System.out.println("The value of counter variable is " + count);
+    }
+}
+class Thread1 extends Thread {
+    Counter counter;
+    @Override 
+    public void run(){
+        System.out.println("Thread1 is Running...");
+        for(int i=0; i<1000; i++)
+        {
+        counter.increment();
+        }
+    }
+
+    Thread1(Counter counter) {
+    this.counter = counter;
+    }
+    
+}
+class Thread2 extends Thread {
+    Counter counter;
+    @Override 
+    public void run(){
+        System.out.println("Thread2 is Running...");
+        for(int j=0; j<1000; j++)
+        {
+            counter.increment();
+        }
+    }
+
+    Thread2(Counter counter) {
+    this.counter = counter;
+    }
+    
+}
+public class Prob4{
+    public static void main(String[] args) throws InterruptedException {
+        Counter c1 = new Counter();
+        Thread1 t1 = new Thread1(c1);
+        Thread2 t2 = new Thread2(c1);
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+
+        c1.display();
+    }
+} 
+
+-----------------------------------------------------------------------------------------------------------
